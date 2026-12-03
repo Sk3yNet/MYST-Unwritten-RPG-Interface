@@ -21,9 +21,9 @@ services:
     networks: [edge]
 
   nginx:
-    build: ./nginx
-    # Built from this repo, never pulled; rebuilt on every (re)deploy so config changes land.
-    pull_policy: build
+    # Built by GitHub Actions (.github/workflows/images.yml) and pulled from GHCR; turn on
+    # "Re-pull image" in the stack's GitOps settings so new builds are picked up.
+    image: ghcr.io/sk3ynet/unwritten-table-nginx:latest
     depends_on: [oauth2-proxy, app]
     restart: unless-stopped
     networks: [edge]
@@ -59,10 +59,9 @@ services:
     networks: [edge]
 
   app:
-    build:
-      context: .
-      dockerfile: app/Dockerfile
-    pull_policy: build
+    # Built by GitHub Actions (.github/workflows/images.yml) and pulled from GHCR; turn on
+    # "Re-pull image" in the stack's GitOps settings so new builds are picked up.
+    image: ghcr.io/sk3ynet/unwritten-table-app:latest
     environment:
       DB_PATH: /data/unwritten.sqlite
       # Optional: narrow who may sign in at all (comma-separated). Empty = any Google account.
