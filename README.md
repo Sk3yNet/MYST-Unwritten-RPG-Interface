@@ -91,7 +91,7 @@ live stream) with oauth2-proxy. Only `/static/` (fonts, CSS, JS) and `/healthz` 
 3. **Portainer.** Stacks ▸ Add stack ▸ Repository: this repo, compose path `docker-compose.yml`. The `app` and
    `nginx` images come from GHCR, published by GitHub Actions (`.github/workflows/images.yml`) on every push; if the
    packages are private, add **Registries ▸ Add registry ▸ Custom registry** first (`ghcr.io`, your GitHub username, a
-   classic token with only `read:packages`). For GitOps updates, turn on **Re-pull image**. Fill in the variables from
+   classic token with only `read:packages`). The images use `pull_policy: always`, so each deploy pulls the newest build. Fill in the variables from
    `.env.example`:
 
    | Variable | Value |
