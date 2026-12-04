@@ -21,9 +21,10 @@ services:
     networks: [edge]
 
   nginx:
-    # Built by GitHub Actions (.github/workflows/images.yml) and pulled from GHCR; turn on
-    # "Re-pull image" in the stack's GitOps settings so new builds are picked up.
+    # Built by GitHub Actions (.github/workflows/images.yml) and pulled from GHCR.
     image: ghcr.io/sk3ynet/unwritten-table-nginx:latest
+    # Check GHCR on every deploy, so a new build is picked up without Portainer's "Re-pull image".
+    pull_policy: always
     depends_on: [oauth2-proxy, app]
     restart: unless-stopped
     networks: [edge]
@@ -59,9 +60,10 @@ services:
     networks: [edge]
 
   app:
-    # Built by GitHub Actions (.github/workflows/images.yml) and pulled from GHCR; turn on
-    # "Re-pull image" in the stack's GitOps settings so new builds are picked up.
+    # Built by GitHub Actions (.github/workflows/images.yml) and pulled from GHCR.
     image: ghcr.io/sk3ynet/unwritten-table-app:latest
+    # Check GHCR on every deploy, so a new build is picked up without Portainer's "Re-pull image".
+    pull_policy: always
     environment:
       DB_PATH: /data/unwritten.sqlite
       # Optional: narrow who may sign in at all (comma-separated). Empty = any Google account.
