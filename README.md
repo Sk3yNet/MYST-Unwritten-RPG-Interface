@@ -88,8 +88,11 @@ live stream) with oauth2-proxy. Only `/static/` (fonts, CSS, JS) and `/healthz` 
    test user (up to 100) or **Publish app**. With only the basic email/profile scopes, publishing needs no Google review.
 2. **Cloudflare tunnel.** In Zero Trust ▸ Networks ▸ Tunnels, create a tunnel (or add a public hostname to an
    existing one) pointing `<PUBLIC_HOST>` at `http://nginx:80`, and copy its token.
-3. **Portainer.** Stacks ▸ Add stack ▸ Repository: this repo, compose path `docker-compose.yml`. Fill in the
-   variables from `.env.example`:
+3. **Portainer.** Stacks ▸ Add stack ▸ Repository: this repo, compose path `docker-compose.yml`. The `app` and
+   `nginx` images come from GHCR, published by GitHub Actions (`.github/workflows/images.yml`) on every push; if the
+   packages are private, add **Registries ▸ Add registry ▸ Custom registry** first (`ghcr.io`, your GitHub username, a
+   classic token with only `read:packages`). For GitOps updates, turn on **Re-pull image**. Fill in the variables from
+   `.env.example`:
 
    | Variable | Value |
    | --- | --- |
