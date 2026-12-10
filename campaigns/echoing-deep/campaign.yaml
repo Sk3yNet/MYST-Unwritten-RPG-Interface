@@ -1,0 +1,276 @@
+# The Echoing Deep: an adventure for Unwritten Table. Original fan content.
+# Two chapters, five scenes, one map; one or two sessions for 2-5 explorers. A mystery told in echoes.
+title: The Echoing Deep
+summary: >
+  Twenty years ago an expedition linked to Iresh, an Age of caves whose crystals hum, and never came back. Now a
+  Restoration surveyor has found their Linking Book, and when it opened, the explorers heard voices on the other
+  side: the expedition, still talking.
+players: 2-5 explorers
+length: 1-2 sessions
+book:
+  spine: The Echoing Deep
+  volume: "Vol. VII"
+  color: "#25204a"
+  cover: handouts/cover.svg
+  preview: handouts/preview.svg
+gm_intro: |
+  **The story in one breath.** Iresh is a cave Age whose crystals record sound and play it back, sometimes years
+  later. The expedition of Halvard Senn came here to study them. They found something living in the deep lake (the
+  Listener, a vast, blind, gentle creature that feeds on sound) and the clutch of eggs it guards in the Shell
+  Garden. One of the expedition broke an egg to take a sample. The Listener's cry of grief rang through the caves,
+  and the crystals caught it and played it back so loudly that the expedition fled. All but Senn, who ran into the
+  Still Chamber, where no sound lives, and has been frozen in that silence ever since. To him it has been a moment.
+
+  **The twist.** The voices the explorers hear are echoes, not survivors. Only Senn is alive. The Listener is not
+  a monster: the "attack" was a mother's grief. And freeing Senn needs a sound: the counter-tone chord, played on
+  the Crystal Organ, which the expedition worked out from the Listener's own song.
+
+  **The shape of play.**
+  * **Chapter 1, Voices in the Stone:** follow the echoes of the expedition through the caves and piece together
+    what happened from scraps of conversation (a puzzle told out of order).
+  * **Chapter 2, The Listener:** meet the creature, learn its song, make amends for the broken egg, and play the
+    chord that breaks the silence around Senn.
+
+  **Echoes.** Hand them out as overheard snippets: each area holds one or two (see the areas' secrets). Let the
+  players put them in order. Loud actions (Provoke, breaking crystal, shouting) wake echoes of their own, sometimes
+  from the explorers' own future.
+
+npcs:
+  - name: Halvard Senn
+    high_concept: Expedition Leader Frozen Mid-Step
+    aspects: ["It Has Only Been a Moment for Me", "I Should Have Stopped Her"]
+    skills: {Research: 4, Surveying: 3, Will: 3, Rapport: 2}
+    gm_notes: >
+      In the Still Chamber, one foot off the ground, mouth open in a shout. Freed, he believes it is the same day and
+      asks for his crew. He has to be told it has been twenty years. He knows the counter-tone chord in part.
+  - name: The Listener
+    high_concept: Vast Blind Creature That Eats Sound
+    aspects: ["Grief Twenty Years Long", "Gentle With Anything Quiet"]
+    skills: {Will: 5, Notice: 5, Athletics: 4, Stealth: 3}
+    gm_notes: >
+      Lives in the lake, the size of a whale, pale and eyeless. It hears everything. It tolerates quiet visitors and
+      surfaces to anyone who sings or hums its song back. It answers a raised voice by rising up in alarm. It cannot
+      speak, but it answers in tones the crystals turn into echoes of the explorers' own words.
+  - name: Dr. Ysolde Brenn
+    high_concept: The Echo of the One Who Broke the Egg
+    aspects: ["Just One Sample, For Science", "Twenty Years of Regret, Replayed"]
+    skills: {Experiment: 4, Research: 3}
+    gm_notes: >
+      She is only an echo, gone home long ago (she escaped with the others). Her voice, replayed, is the clue to what
+      went wrong. The explorers may later meet the living Ysolde back in the cavern if you run a sequel.
+  - name: Wenna Coyle
+    high_concept: Restoration Surveyor Who Found the Book
+    aspects: ["I Heard My Father's Voice", "Get In, Get Out, Get Proof"]
+    skills: {Surveying: 3, Athletics: 2, Notice: 2}
+    gm_notes: >
+      Optional companion. Her father was on the expedition (Toller Coyle, the camp cook); she hopes he's alive. He
+      isn't here: he made it home and died years later. Hearing his echo laugh is her bittersweet ending.
+
+maps:
+  - id: caves
+    name: The Singing Caves
+    file: maps/caves.svg
+    start_revealed: [pool]
+    areas:
+      - id: pool
+        name: The Entry Pool
+        teaser: Still water
+        shape: "241,609 232,630 207,647 170,657 130,657 93,647 68,630 59,609 68,588 93,571 130,561 170,561 207,571 232,588"
+        read_aloud: >
+          You link in ankle-deep in cold water. A cavern rises around you, lit from within by crystals the colour of
+          a bruise. Somewhere far off, someone laughs. Then the laugh comes again, exactly the same.
+        gm_notes: Teach the echo rule here. The laugh is Toller Coyle's, twenty years old.
+        hooks:
+          - {text: "Listen for where the sound comes from", skill: Notice, action: discover}
+          - {text: "Speak and hear it come back", skill: Experiment, action: advantage}
+        aspects: ["Crystals the Colour of a Bruise", "The Same Laugh, Twice"]
+        secrets: ["Echo: Toller laughing, 'Mind the step, Doctor, it's a long way down.'"]
+        exits: [gallery]
+      - id: gallery
+        name: The Whispering Gallery
+        teaser: Many voices
+        shape: "456,439 444,465 409,487 358,498 302,498 251,487 216,465 204,439 216,413 251,391 302,380 358,380 409,391 444,413"
+        read_aloud: >
+          A long cave where tall crystals lean together overhead. As you walk, conversations start and stop around
+          you: footsteps, a cough, an argument, half a song.
+        gm_notes: >
+          The hub. Hand out echoes in any order; the players reconstruct the story. Stand still and listen (Notice vs
+          Fair +2) to pick out one voice from many.
+        hooks:
+          - {text: "Pick out one voice", skill: Notice, action: discover}
+          - {text: "Map where the echoes come from", skill: Surveying, action: advantage}
+        aspects: ["Conversations From Twenty Years Ago"]
+        secrets:
+          - "Echo: Senn, 'It's not attacking. Listen to it, it's crying.'"
+          - "Echo: Ysolde, 'Just one sample. One egg out of forty.'"
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [pool, camp, shells, organ]
+      - id: camp
+        name: The Expedition Camp
+        teaser: Abandoned tents
+        shape: "134,254 336,254 336,376 134,376"
+        read_aloud: >
+          Tents, collapsed and grey with dust. A kettle on a dead stove. Notebooks, a bedroll, a child's drawing
+          pinned to a tent pole. Everything was left in a hurry.
+        gm_notes: >
+          Senn's journal is here (Research vs Fair +2): the Listener, the eggs, and a half-worked chord, "the counter-
+          tone, three notes from its own song, played together, cancels a sound". Toller's drawing is from Wenna.
+        hooks:
+          - {text: "Read Senn's journal", skill: Research, action: discover}
+          - {text: "Work out how long ago they left", skill: Survival, action: discover}
+        aspects: ["Left in a Hurry", "A Child's Drawing on a Tent Pole"]
+        secrets: ["Senn's journal: the counter-tone is three notes of the Listener's own song, played at once."]
+        discover: {difficulty: 1, skills: [Notice, Research], action: discover}
+        exits: [gallery]
+      - id: shells
+        name: The Shell Garden
+        teaser: Pale domes
+        shape: "676,609 665,633 632,652 586,663 534,663 488,652 455,633 444,609 455,585 488,566 534,555 586,555 632,566 665,585"
+        read_aloud: >
+          A floor of pale domes, each as big as a sheep, faintly warm, and humming very softly. One near the path is
+          cracked open and empty, and has been for a long time.
+        gm_notes: >
+          The Listener's eggs. Touching them is safe; breaking or taking one brings the Listener at once. Making amends
+          (Craft to mend the old cracked shell, or singing to the eggs) earns its trust.
+        hooks:
+          - {text: "Listen to the eggs hum", skill: Notice, action: discover}
+          - {text: "Mend the broken shell", skill: Craft, action: advantage}
+        aspects: ["Forty Warm Domes", "One Shell Broken Long Ago"]
+        secrets: ["Echo: a crack, a gasp, then a cry so loud the crystals ring."]
+        discover: {difficulty: 2, skills: [Notice, Stealth], action: discover}
+        exits: [gallery, still]
+      - id: organ
+        name: The Crystal Organ
+        teaser: Tall crystals
+        shape: "524,274 756,274 756,421 524,421"
+        read_aloud: >
+          A hall where great crystal pillars stand in rows like the pipes of an organ. Taps and a frame of D'ni brass
+          surround them; someone built a keyboard here, long ago. Strike a pillar and the whole cave answers.
+        gm_notes: >
+          The expedition's instrument, built on an older D'ni one. Playing the counter-tone (Experiment or Craft vs
+          Great +4, teamwork helps; the Listener's song makes it Good +3) silences a chosen space, or ends a silence.
+        hooks:
+          - {text: "Find the notes of the song", skill: Experiment, action: discover}
+          - {text: "Play the chord", skill: Craft, action: overcome}
+        aspects: ["Pillars Like Organ Pipes", "The Whole Cave Answers"]
+        discover: {difficulty: 2, skills: [Engineering, Notice], action: discover}
+        exits: [gallery, lake, still]
+      - id: lake
+        name: The Listener's Lake
+        teaser: Black water
+        shape: "971,214 960,239 929,259 885,270 835,270 791,259 760,239 749,214 760,189 791,169 835,158 885,158 929,169 960,189"
+        read_aloud: >
+          The cave opens over a lake so still it looks like a floor. Then the floor moves. Something pale and huge
+          turns beneath the surface, slow as a cloud, and every crystal in the cave goes quiet.
+        gm_notes: >
+          The Listener. Quiet and patient (Stealth, Empathy) or a sung reply brings it up gently; it hums its song.
+          Learning the song: Notice vs Good +3. Shouting or threats: it rises in alarm (a conflict to escape, not fight).
+        hooks:
+          - {text: "Hum its song back", skill: Rapport, action: advantage}
+          - {text: "Stay perfectly still", skill: Stealth, action: overcome}
+        aspects: ["Grief Twenty Years Long", "Gentle With Anything Quiet"]
+        discover: {difficulty: 3, skills: [Notice, Stealth], action: discover}
+        exits: [organ]
+      - id: still
+        name: The Still Chamber
+        teaser: No sound
+        shape: "936,569 926,591 900,609 861,619 819,619 780,609 754,591 744,569 754,547 780,529 819,519 861,519 900,529 926,547"
+        read_aloud: >
+          You step through a crystal arch and your own breath goes silent. No footstep, no heartbeat in your ears.
+          In the middle of the white room a man stands mid-stride, one foot off the ground, mouth open in a shout
+          you will never hear.
+        gm_notes: >
+          Halvard Senn. Inside the chamber no one can speak or make any sound; work out a plan in gestures (Empathy or
+          Deceive to mime). Playing the counter-tone at the organ breaks the silence and he completes his step.
+        hooks:
+          - {text: "Communicate without a sound", skill: Empathy, action: advantage}
+          - {text: "Study the arch", skill: Research, action: discover}
+        aspects: ["No Sound Lives Here", "One Foot Off the Ground"]
+        discover: {difficulty: 3, skills: [Surveying, Notice], action: discover}
+        exits: [shells, organ]
+
+handouts: []
+
+chapters:
+  - title: "Chapter 1: Voices in the Stone"
+    summary: Follow the echoes and piece together what happened to the expedition.
+    scenes:
+      - id: arrival
+        title: The Same Laugh, Twice
+        map: caves
+        reveal: [pool, gallery]
+        read_aloud: >
+          Wenna Coyle holds the Book open with both hands. "That's my father," she says. "That's his laugh. He's
+          been gone since I was six."
+        goal: Find out who is talking.
+        gm_notes: Introduce Wenna if you're using her. Teach the echo rule early so the players start to trust it.
+        aspects: ["The Same Laugh, Twice"]
+        npcs: [Wenna Coyle]
+        compel_ideas:
+          - "Wenna runs ahead toward her father's voice."
+        if_stuck:
+          - "An explorer's own words come back to them a minute later, word for word."
+        ends_when: The explorers realise the voices are recordings.
+      - id: camp
+        title: Left in a Hurry
+        map: caves
+        reveal: [camp, shells]
+        read_aloud: >
+          The camp looks as though everyone stood up from supper and walked away. Somewhere nearby, eggs hum.
+        goal: Piece together the expedition's last day.
+        gm_notes: >
+          Senn's journal, the broken egg, and the echoes of Ysolde. The players should conclude: someone took an egg,
+          something cried out, everyone ran. And Senn's last entry: "Going back for her." (He meant the Listener.)
+        aspects: ["Left in a Hurry"]
+        npcs: [Dr. Ysolde Brenn]
+        if_stuck:
+          - "An echo of the whole expedition arguing, in the right order this time."
+        ends_when: The explorers know about the egg and the counter-tone.
+
+  - title: "Chapter 2: The Listener"
+    summary: Meet the creature, learn its song, and free the man in the silence.
+    scenes:
+      - id: lake
+        title: The Floor Moves
+        map: caves
+        reveal: [organ, lake]
+        read_aloud: >
+          Every crystal in the cave falls silent at once. The lake is breathing.
+        goal: Meet the Listener without frightening it, and learn its song.
+        gm_notes: >
+          The heart of the adventure. A gentle approach (quiet, a sung reply, mending the shell first) lets the
+          explorers learn the song. A violent one means fleeing through ringing caves. Either way, they need the song.
+        aspects: ["Grief Twenty Years Long", "Gentle With Anything Quiet"]
+        npcs: [The Listener]
+        compel_ideas:
+          - "An explorer's 'Curious' aspect: reach out and touch the water."
+        if_stuck:
+          - "The Listener hums one note, and the organ in the next cave answers."
+        ends_when: The explorers know the song, or flee.
+      - id: silence
+        title: The Still Chamber
+        map: caves
+        reveal: [still]
+        read_aloud: >
+          You step into the silence and see him, and understand: he ran here to hide from the noise, and the noise
+          never let him go.
+        goal: Free Halvard Senn.
+        gm_notes: >
+          Split the party: someone in the chamber to catch Senn, others at the organ to play the chord. Coordinating
+          without sound is the challenge. When it works, all of Senn's twenty-year shout arrives at once.
+        aspects: ["No Sound Lives Here", "One Foot Off the Ground"]
+        npcs: [Halvard Senn]
+        ends_when: Senn is free.
+      - id: amends
+        title: The Song, Returned
+        map: caves
+        read_aloud: >
+          Senn sits down on the cave floor and weeps. "Twenty years. And she's still down there, waiting for an egg
+          that won't hatch."
+        goal: Make peace with the Listener and go home.
+        gm_notes: >
+          A gentle finish: Senn wants to apologise. Playing the Listener's own song back to it on the organ is the
+          best apology there is. Wenna hears her father's laugh one last time. Award a significant milestone.
+        aspects: ["Every Sound Is Kept"]
+        npcs: [Halvard Senn, The Listener, Wenna Coyle]
+        ends_when: The explorers link home.

@@ -1,0 +1,280 @@
+# The Clockwork Orchard: an adventure for Unwritten Table. Original fan content.
+# Two chapters, five scenes, one map; one or two sessions for 2-5 explorers. A gentle mystery with a choice at the end.
+title: The Clockwork Orchard
+summary: >
+  In the orchard Age of Tamsenne, a great clockwork orrery turns the seasons. It has stuck on harvest: the trees
+  will not stop fruiting, branches split under the weight, and the bees are dying of exhaustion. The Clockwarden
+  asks the explorers to set it turning again, but someone stopped it on purpose, and they had a reason.
+players: 2-5 explorers
+length: 1-2 sessions
+book:
+  spine: Clockwork Orchard
+  volume: "Vol. III"
+  color: "#5a4a1c"
+  cover: handouts/cover.svg
+  preview: handouts/preview.svg
+gm_intro: |
+  **The story in one breath.** Tamsenne was written by the D'ni to grow fruit for the city. A clockwork orrery in a
+  tower turns great sun-mirrors that warm or cool the valley, stepping the Age through its seasons on a pinned drum.
+  The villagers, the Pressfolk, have kept it running for generations. Nine days ago it stuck on harvest.
+
+  **The truth.** The drum was built for four seasons (Bloom, Sun, Harvest, Rest), but centuries ago D'ni overseers
+  pulled the pins for Rest so the orchard would yield more. Without winter the soil is slowly dying: the Fallow
+  Field, where the oldest trees stood, is already dust. Mira, the Clockwarden's apprentice, found the old pins and
+  the overseers' order hidden in the Beehouse. When no one listened, she jammed the drum to force the question.
+
+  **The shape of play.**
+  * **Chapter 1, The Endless Harvest:** arrive in a festival that has gone on for nine days, meet the Clockwarden,
+    and investigate three places that each hold part of the answer: the Beehouse (the bees' dance has four parts,
+    not three), the Sundial Grove (a fourth season stone has been chiselled flat) and the Gear House (an empty row
+    on the drum, and a wedge driven into it).
+  * **Chapter 2, Rest:** follow Mira to the Fallow Field, hear her out, and decide together how to restart the
+    orrery: with three seasons as the Pressfolk want, or with Rest restored, which means a lean year and a hard
+    conversation with the cider-master.
+
+  There is no villain. Everyone here wants the orchard to live; they disagree about how. Let the players argue.
+
+npcs:
+  - name: Old Pell
+    high_concept: Clockwarden of Tamsenne, Sixty Years at the Gears
+    aspects: ["The Orrery Has Never Failed Me", "Too Proud to Ask Twice"]
+    skills: {Engineering: 4, Craft: 3, Will: 2, Rapport: 2}
+    gm_notes: >
+      Gruff and frightened. He blames himself and suspects sabotage but cannot imagine it was Mira. He knows the
+      drum's mechanism perfectly and has never questioned its three seasons.
+  - name: Mira Pell
+    high_concept: Apprentice Who Read What Nobody Else Would
+    aspects: ["The Orchard Is Dying and No One Will Look", "Grandfather's Pride, Grandfather's Stubbornness"]
+    skills: {Research: 4, Engineering: 3, Stealth: 2, Empathy: 2}
+    gm_notes: >
+      Nineteen, clever, guilty and defiant. She will confess if confronted kindly, and argue if accused. She has the
+      Rest pins and the overseers' order in her satchel.
+  - name: Brannoc
+    high_concept: Cider-Master of the Pressfolk
+    aspects: ["The Harvest Feeds Everyone", "Loud Voice, Soft Heart"]
+    skills: {Rapport: 4, Provoke: 3, Craft: 2}
+    gm_notes: >
+      The village trades cider with the cavern; a year without harvest means hunger and lost trade. He is the
+      voice against Rest, and can be won over by a plan to get through the lean year (DRC food, stored cider).
+
+maps:
+  - id: orchard
+    name: The Orchard of Tamsenne
+    file: maps/orchard.svg
+    start_revealed: [glade]
+    areas:
+      - id: glade
+        name: The Linking Glade
+        teaser: A mossy clearing
+        shape: "281,609 272,630 247,647 210,657 170,657 133,647 108,630 99,609 108,588 133,571 170,561 210,561 247,571 272,588"
+        read_aloud: >
+          You arrive among apple trees so heavy with fruit that their branches touch the ground. Windfalls rot in
+          drifts. A stone pillar carved with a sun marks the Linking point. Somewhere, music, and the tick of
+          enormous gears.
+        gm_notes: The arrival. Rotting windfalls and split branches show that something is wrong.
+        hooks:
+          - {text: "Read the state of the trees", skill: Survival, action: discover}
+          - {text: "Follow the music", skill: Notice, action: overcome}
+        aspects: ["Branches Bowed to Breaking"]
+        exits: [village]
+      - id: village
+        name: Pressfolk Village
+        teaser: Music and lanterns
+        shape: "324,444 576,444 576,581 324,581"
+        read_aloud: >
+          A village of cider presses and timber houses, garlanded for a harvest festival. The dancers look exhausted.
+          Someone has chalked a number on the press-house door: 9, crossed out, 10.
+        gm_notes: >
+          The festival cannot end until the season turns, by custom. Brannoc and Old Pell are here. Pell asks for
+          help; Brannoc wants the orrery fixed "the way it was". Mira is conspicuously absent.
+        hooks:
+          - {text: "Ask Old Pell what happened", skill: Rapport, action: advantage}
+          - {text: "Notice who isn't dancing", skill: Empathy, action: discover}
+        aspects: ["The Festival That Will Not End", "Ten Days of Cider"]
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [glade, beehouse, sundial, gearhouse]
+      - id: beehouse
+        name: The Beehouse
+        teaser: A humming roof
+        shape: "254,339 246,360 222,377 189,387 151,387 118,377 94,360 86,339 94,318 118,301 151,291 189,291 222,301 246,318"
+        read_aloud: >
+          A round house of woven straw, humming. Inside, brass-winged bees crawl slowly over the combs. A few still
+          dance: a looping figure, four lobes, again and again.
+        gm_notes: >
+          The bees dance the Age's true year: four lobes for four seasons, the last one slow and close to the hive
+          (Rest). Behind a loose comb frame, Mira hid the overseers' order; it is gone now, but its dust-shape is still
+          there (Notice). A dead bee's brass wing is stamped with a D'ni four.
+        hooks:
+          - {text: "Count the lobes of the dance", skill: Notice, action: discover}
+          - {text: "Calm the bees and look behind the combs", skill: Finesse, action: overcome}
+        aspects: ["Bees Dancing a Season That Isn't There"]
+        secrets: ["The dance has four parts; the drum has three.", "Something rectangular was hidden behind a frame until recently."]
+        discover: {difficulty: 2, skills: [Notice, Survival], action: discover}
+        exits: [village]
+      - id: sundial
+        name: The Sundial Grove
+        teaser: A ring of standing stones
+        shape: "576,264 566,289 536,309 494,320 446,320 404,309 374,289 364,264 374,239 404,219 446,208 494,208 536,219 566,239"
+        read_aloud: >
+          A ring of old trees around a bronze gnomon. Around its foot, season-stones are set in the turf: a blossom,
+          a sun, a sheaf of wheat. Then a fourth stone, chiselled flat, newer moss in the cuts.
+        gm_notes: >
+          The flattened stone was the Rest stone (a closed bud under snow). Careful work (Research or Craft, Fair +2)
+          reconstructs the image from what's left. The chiselling is centuries old; the fresh scratches around it are
+          Mira's, from a week ago.
+        hooks:
+          - {text: "Reconstruct the chiselled stone", skill: Research, action: discover}
+          - {text: "Read the age of the chisel marks", skill: Craft, action: advantage}
+        aspects: ["A Season Erased in Stone"]
+        secrets: ["The fourth stone showed a closed bud under snow: Rest.", "The erasure is centuries old; the scratches are new."]
+        discover: {difficulty: 2, skills: [Surveying, Notice], action: discover}
+        exits: [village, orrery]
+      - id: gearhouse
+        name: The Gear House
+        teaser: Ticking walls
+        shape: "644,384 866,384 866,536 644,536"
+        read_aloud: >
+          A long hall full of moving iron. Shafts run up toward the tower; in the middle turns, or should turn, the
+          great pinned drum. It has stopped. A hardwood wedge is driven hard between two of its teeth.
+        gm_notes: >
+          The drum has three rows of pins and one empty row with clean holes, never used in living memory. The wedge
+          is cut from Pressfolk pear-wood and carved with a small M. Pulling it restarts the drum, on three seasons,
+          if the players want that now.
+        hooks:
+          - {text: "Study the empty row of pin holes", skill: Engineering, action: discover}
+          - {text: "Examine the wedge", skill: Notice, action: discover}
+          - {text: "Pull the wedge free", skill: Athletics, action: overcome}
+        aspects: ["One Row of Empty Holes", "Wedged on Purpose"]
+        secrets: ["The empty row is the fourth season's.", "The wedge is carved with an M."]
+        discover: {difficulty: 2, skills: [Engineering, Notice], action: discover}
+        exits: [village, orrery, fallow]
+      - id: orrery
+        name: The Orrery Tower
+        teaser: A tower of mirrors
+        shape: "886,274 877,295 854,312 819,322 781,322 746,312 723,295 714,274 723,253 746,236 781,103 819,103 854,236 877,253"
+        read_aloud: >
+          At the top of the tower, brass arms carry great mirrors in a slow circle around a model sun. Through the
+          windows, the real mirrors on the valley rim stand frozen, all tilted to the warm, low light of harvest.
+        gm_notes: >
+          Restarting the orrery is an Engineering overcome against Great (+4); with the Rest pins fitted it is
+          Superb (+5) unless Pell helps (teamwork). Restored, the mirrors swing away and the first cold wind of Rest
+          comes down the valley.
+        hooks:
+          - {text: "Fit the missing pins", skill: Engineering, action: overcome}
+          - {text: "Read how the mirrors move", skill: Surveying, action: advantage}
+        aspects: ["Mirrors Frozen at Harvest"]
+        discover: {difficulty: 3, skills: [Engineering, Surveying], action: discover}
+        exits: [sundial, gearhouse]
+      - id: fallow
+        name: The Fallow Field
+        teaser: Bare earth
+        shape: "956,619 943,646 905,668 850,680 790,680 735,668 697,646 684,619 697,592 735,570 790,558 850,558 905,570 943,592"
+        read_aloud: >
+          Beyond the last row of trees the ground turns grey. Stumps stand in dust that blows in little eddies. In
+          the middle of it, a young woman sits on a stump with a satchel in her lap, waiting for you.
+        gm_notes: >
+          Mira. The field is where the first trees were planted; the soil is exhausted. She has the Rest pins and
+          the overseers' order: "Pins for the fourth season removed by instruction, yield to rise by a third."
+        hooks:
+          - {text: "Listen to Mira", skill: Empathy, action: advantage}
+          - {text: "Test the soil", skill: Survival, action: discover}
+        aspects: ["Dust Where the Oldest Trees Stood", "The Overseers' Order"]
+        discover: {difficulty: 2, skills: [Survival, Surveying], action: discover}
+        exits: [gearhouse]
+
+handouts: []
+
+chapters:
+  - title: "Chapter 1: The Endless Harvest"
+    summary: Arrive in a festival that cannot end, and find out why the orrery stopped.
+    scenes:
+      - id: arrival
+        title: Windfalls
+        map: orchard
+        reveal: [glade, village]
+        read_aloud: >
+          The Book was found in a crate of D'ni farm ledgers, its panel full of orchards and gold light. When you
+          link, the first thing you notice is the smell: apples, and apples rotting.
+        goal: Meet the Pressfolk and the Clockwarden; learn what has gone wrong.
+        gm_notes: >
+          Let the explorers wander into the festival. Pell finds them quickly ("Visitors! From the city? Then you
+          know machines.") and explains the orrery has stuck. Brannoc insists it be fixed exactly as it was.
+        aspects: ["The Festival That Will Not End"]
+        npcs: [Old Pell, Brannoc]
+        compel_ideas:
+          - "An explorer who can't refuse hospitality is pulled into the dancing for a full scene."
+          - "Someone with a scholar's aspect wanders off to read the press-house tallies instead of following Pell."
+        if_stuck:
+          - "Pell takes them straight to the Gear House to show them the jammed drum."
+        ends_when: The explorers agree to help and know three places worth looking at.
+      - id: investigate
+        title: Three Clues
+        map: orchard
+        reveal: [gearhouse]
+        read_aloud: >
+          Pell walks you through the village, naming things as he goes. "The bees, the dial, the drum. Everything
+          that keeps the year is one of those three."
+        goal: Investigate the Beehouse, the Sundial Grove and the Gear House.
+        gm_notes: >
+          Each place gives one piece: four lobes in the dance, a fourth season erased, an empty fourth row of pins and
+          a wedge carved with an M. Run a deduction when they have two or three pieces: "What is missing from the
+          orrery, and who stopped it?" The answer: a fourth season, Rest; Mira.
+        aspects: ["Bees Dancing a Season That Isn't There", "One Row of Empty Holes"]
+        compel_ideas:
+          - "Pell's pride: he insists the drum has always had three rows and refuses to hear otherwise."
+        if_stuck:
+          - "Pell recognises the M on the wedge and goes very quiet."
+          - "A bee lands on someone's hand and dances the four lobes on their palm."
+        ends_when: The explorers know Rest was removed and that Mira jammed the drum.
+
+  - title: "Chapter 2: Rest"
+    summary: Hear Mira out and decide how the orchard's year should turn.
+    scenes:
+      - id: mira
+        title: The Fallow Field
+        map: orchard
+        reveal: [fallow]
+        read_aloud: >
+          You find her where Pell said she used to play as a child, in the field where nothing grows any more.
+        goal: Hear Mira's reasons and get the Rest pins.
+        gm_notes: >
+          Mira explains with the overseers' order in hand. If the explorers bring Pell, play out the
+          grandfather-granddaughter argument and let the players mediate (Empathy, Rapport). She hands over the
+          pins if they promise to put the question to the village.
+        aspects: ["Dust Where the Oldest Trees Stood", "The Overseers' Order"]
+        npcs: [Mira Pell, Old Pell]
+        compel_ideas:
+          - "An explorer who distrusts the D'ni feels the order as a personal insult and makes a scene of it."
+        if_stuck:
+          - "Mira asks one question: 'When did the orchard last sleep?' Nobody knows."
+        ends_when: The explorers have the pins, Mira's story, or both.
+      - id: council
+        title: The Press-House Council
+        map: orchard
+        read_aloud: >
+          The music stops for the first time in ten days. Every Pressfolk family crowds into the press-house to hear
+          what the visitors from the city have to say.
+        goal: Persuade the village, or decide not to.
+        gm_notes: >
+          A social contest between the explorers and Brannoc (Rapport or Provoke vs his Rapport 4). Concrete
+          offers help a lot: help from the city through the lean year, the Fallow Field as proof, Pell's support.
+          The explorers may also side with Brannoc; that is a legitimate ending and the orchard dies slowly.
+        aspects: ["The Harvest Feeds Everyone"]
+        npcs: [Brannoc, Old Pell, Mira Pell]
+        if_stuck:
+          - "Pell stands up and says he was wrong. It's worth a free invoke."
+        ends_when: The village has decided.
+      - id: turning
+        title: The Turning of the Year
+        map: orchard
+        reveal: [orrery]
+        read_aloud: >
+          The tower stair smells of oil and dust. Far above, the brass sun waits for the mirrors to move again.
+        goal: Restart the orrery, with or without Rest.
+        gm_notes: >
+          Engineering overcome (see the Orrery Tower notes). Describe the result fully: mirrors swinging, a cold wind,
+          blossom-buds closing, the bees going quietly into the hive. A milestone follows; a significant one if Rest
+          was restored with the village's blessing.
+        aspects: ["Mirrors Frozen at Harvest"]
+        npcs: [Old Pell, Mira Pell]
+        ends_when: The year turns.

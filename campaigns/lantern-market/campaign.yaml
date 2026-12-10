@@ -1,0 +1,271 @@
+# The Lantern Market: an adventure for Unwritten Table. Original fan content.
+# Two chapters, five scenes, one map; one or two sessions for 2-5 explorers. A whodunnit in the cavern city.
+title: The Lantern Market
+summary: >
+  On Lantern Night the lower city fills with stalls and coloured light. Someone takes a Linking Book from the
+  Lamplighters' Guild Hall in the middle of the celebration, and a fence is already offering "a true D'ni Book" for
+  sale. The explorers have until the lanterns burn out to find it, and to decide whom it really belongs to.
+players: 2-5 explorers
+length: 1-2 sessions
+book:
+  spine: Lantern Market
+  volume: "Vol. IV"
+  color: "#4a2a14"
+  cover: handouts/cover.svg
+  preview: handouts/preview.svg
+gm_intro: |
+  **The story in one breath.** For one night a year the Lamplighters' Guild, restored by cavern settlers, holds a
+  market by the lake. This year the Restoration Council lent the Guild a small Linking Book found in its old hall, to
+  show at the market. It disappeared from the Guild Hall at the eighth bell.
+
+  **The truth.** Eshra, who keeps the Copper Kettle teahouse, took it. Her grandmother was the last apprentice of
+  the old Guild; the Book links to the Age where the Guild's families once went to rest, and Eshra means to link
+  there and not come back. Quill the fence is selling a forgery: an ordinary book with a painted glass panel made
+  at the kiln, timed to cash in on the theft. Hollis Tane, the guildmaster, is the obvious suspect, and innocent.
+
+  **The clues** (give them freely; the fun is in putting them together):
+  * Blue beeswax on the Guild Hall display stand: the Copper Kettle is the only place that burns blue candles.
+  * The kiln's glassblower cut a panel to Quill's order, sized to a real Linking Book's window.
+  * Quill's book has the wrong number of D'ni binding stitches (Research: real Books use 25).
+  * The Guild ledger lists Eshra's grandmother as the last apprentice: "Esh'ra, sent to rest at Taliret."
+  * Hollis was seen ringing the shrine bell at the eighth bell, across the market, when the Book vanished.
+
+  **The choice.** Eshra is old and tired and wants to go home. Return the Book to the Council, let her go with a
+  promise of a way back, or go with her to see the Age first. Each is a fine ending.
+
+npcs:
+  - name: Hollis Tane
+    high_concept: Guildmaster Who Lit the First Lamp
+    aspects: ["The Guild's Good Name Is Everything", "Rings the Bell at Eight"]
+    skills: {Craft: 4, Rapport: 3, Will: 2}
+    gm_notes: Proud, frightened of the Council, hiding nothing but his embarrassment.
+  - name: Quill
+    high_concept: Smiling Fence of Lantern Row
+    aspects: ["Everything Has a Price", "Too Clever by Half"]
+    skills: {Deceive: 4, Stealth: 3, Rapport: 2, Notice: 2}
+    gm_notes: >
+      Had nothing to do with the theft; saw an opportunity. Will sell the forgery to the highest bidder and flee if
+      cornered. Knows that "the old teahouse woman" was asking about Linking Books a month ago.
+  - name: Eshra
+    high_concept: Keeper of the Copper Kettle, Last of the Old Guild's Line
+    aspects: ["My Grandmother's Stories Were True", "One Last Journey"]
+    skills: {Empathy: 4, Research: 3, Stealth: 2, Will: 2}
+    gm_notes: >
+      Kind, unhurried, utterly certain. Pours the explorers tea while they work it out. She will not lie when asked
+      directly; she will simply not volunteer.
+  - name: Warden Ilenne Rask
+    high_concept: Restoration Council Warden, By the Book
+    aspects: ["Every Book Is Council Property", "Not Unkind, Just Tired"]
+    skills: {Will: 3, Notice: 3, Provoke: 2}
+    gm_notes: Wants the Book back before dawn and someone to blame. Can be persuaded by evidence and decency.
+
+maps:
+  - id: market
+    name: The Lower Ward on Lantern Night
+    file: maps/market.svg
+    start_revealed: [steps]
+    areas:
+      - id: steps
+        name: The Ferry Steps
+        teaser: Lantern-lit stairs
+        shape: "256,599 247,619 224,636 189,645 151,645 116,636 93,619 84,599 93,579 116,562 151,553 189,553 224,562 247,579"
+        read_aloud: >
+          The ferry bumps against old stone steps. Above you the whole Lower Ward glows: thousands of lanterns in
+          every colour, reflected in the lake. The air smells of hot glass, spice and lamp oil.
+        gm_notes: The arrival. Warden Rask is waiting for the explorers here with the news of the theft.
+        hooks:
+          - {text: "Ask the Warden for every detail", skill: Rapport, action: advantage}
+        aspects: ["A Thousand Lanterns"]
+        exits: [row]
+      - id: row
+        name: Lantern Row
+        teaser: Stalls and crowds
+        shape: "294,414 576,414 576,546 294,546"
+        read_aloud: >
+          A street packed with stalls under coloured lamps: lantern-makers, spice-sellers, a man selling roasted
+          lake-crab. Children run between legs with paper lanterns on sticks.
+        gm_notes: Gossip central. Anyone here can point the way to the Guild Hall, the kiln, the teahouse or Quill.
+        hooks:
+          - {text: "Listen to the market gossip", skill: Notice, action: discover}
+          - {text: "Ask about anyone selling Books", skill: Rapport, action: discover}
+        aspects: ["Crowded Stalls", "Everyone Has Heard Something"]
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [steps, teahouse, kiln, alley]
+      - id: teahouse
+        name: The Copper Kettle
+        teaser: A quiet teahouse
+        shape: "249,329 241,350 217,367 184,376 146,376 113,367 89,350 81,329 89,308 113,291 146,282 184,282 217,291 241,308"
+        read_aloud: >
+          A low room of cushions and blue candles, quiet after the noise of the Row. An old woman pours tea without
+          asking whether you want any. "Sit. You've a long night."
+        gm_notes: >
+          Eshra's teahouse. Blue candles (the wax matches the drips on the display stand). A faded portrait of a young
+          woman in Guild robes hangs over the counter. The Book is in a locked cabinet in her back room.
+        hooks:
+          - {text: "Notice the candles", skill: Notice, action: discover}
+          - {text: "Ask about the portrait", skill: Empathy, action: advantage}
+          - {text: "Search the back room", skill: Intrusion, action: overcome}
+        aspects: ["Blue Candles", "Tea Before Questions"]
+        secrets: ["The candle wax matches the drips on the stand.", "The portrait is Esh'ra, the Guild's last apprentice."]
+        discover: {difficulty: 2, skills: [Notice, Empathy], action: discover}
+        exits: [row]
+      - id: kiln
+        name: The Glassblower's Kiln
+        teaser: Heat and orange light
+        shape: "561,244 552,266 527,284 490,294 450,294 413,284 388,266 379,244 388,222 413,204 450,194 490,194 527,204 552,222"
+        read_aloud: >
+          A furnace roars inside a stone dome. The glassblower, sweating, is finishing a lantern shaped like a
+          fish. On the bench behind her lies a cut-off sliver of painted glass.
+        gm_notes: >
+          The glassblower, Petra, made a painted panel for Quill a week ago: "a window, exact size, a picture of
+          islands." She kept the offcut. Real Linking Book panels aren't glass at all (Research).
+        hooks:
+          - {text: "Ask about recent odd orders", skill: Rapport, action: discover}
+          - {text: "Examine the painted offcut", skill: Craft, action: discover}
+        aspects: ["White-Hot Furnace"]
+        secrets: ["Quill ordered a painted panel the size of a Linking Book's window, a week before the theft."]
+        discover: {difficulty: 2, skills: [Craft, Notice], action: discover}
+        exits: [row, guild]
+      - id: alley
+        name: Quill's Alley
+        teaser: A dark side-street
+        shape: "644,434 826,434 826,546 644,546"
+        read_aloud: >
+          A narrow alley where the lanterns are fewer and the prices higher. Under a green awning, a smiling man
+          is showing a leather Book to two nervous buyers.
+        gm_notes: >
+          Quill and the forgery. A close look (Research vs Good +3) shows the wrong stitch count and glass in the
+          panel. Quill will haggle, lie, and run if exposed: a chase through the crowd (Athletics).
+        hooks:
+          - {text: "Examine the Book on offer", skill: Research, action: discover}
+          - {text: "Pose as a buyer", skill: Deceive, action: advantage}
+          - {text: "Stop Quill from running", skill: Athletics, action: overcome}
+        aspects: ["Too Good to Be True", "A Ready Escape Route"]
+        secrets: ["The Book is a forgery: 24 stitches, not 25, and a glass panel."]
+        discover: {difficulty: 2, skills: [Stealth, Notice], action: discover}
+        exits: [row, guild, shrine]
+      - id: guild
+        name: The Lamplighters' Hall
+        teaser: A hall of dark lamps
+        shape: "684,174 926,174 926,326 684,326"
+        read_aloud: >
+          A long hall hung with old Guild lamps, all of them lit tonight. In the middle stands an empty display
+          stand, a brass rail around it, a few drips of blue wax on its edge.
+        gm_notes: >
+          The scene of the theft. Hollis Tane is here, miserable. The Guild ledger (Research) names the old
+          apprentices; the last entry is Esh'ra. The back door was unlocked from inside: whoever took it knew the hall.
+        hooks:
+          - {text: "Examine the display stand", skill: Notice, action: discover}
+          - {text: "Read the Guild ledger", skill: Research, action: discover}
+          - {text: "Calm Hollis down", skill: Empathy, action: advantage}
+        aspects: ["An Empty Stand", "Blue Wax on Brass"]
+        secrets: ["The wax is blue.", "The last apprentice was Esh'ra, 'sent to rest at Taliret'."]
+        discover: {difficulty: 2, skills: [Notice, Research], action: discover}
+        exits: [kiln, alley]
+      - id: shrine
+        name: The Bell Shrine
+        teaser: A tower by the lake
+        shape: "958,569 950,589 929,604 897,613 863,613 831,604 810,589 802,569 810,549 831,534 863,432 897,432 929,534 950,549"
+        read_aloud: >
+          A small domed shrine at the water's edge, its bell tower leaning slightly. The bell-rope is still
+          swinging. Below, the lake glows like a coal.
+        gm_notes: >
+          Hollis rang the bell here at the eighth bell, as Guild custom demands; the bell-keeper saw him. This
+          clears him. The final scene can be played here if Eshra comes to the lake to link.
+        hooks:
+          - {text: "Ask the bell-keeper who rang at eight", skill: Rapport, action: discover}
+        aspects: ["The Lake Glows Like a Coal"]
+        secrets: ["Hollis rang the bell at the eighth bell, as custom demands."]
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [alley]
+
+handouts: []
+
+chapters:
+  - title: "Chapter 1: Lantern Night"
+    summary: The theft, the suspects, and a forgery for sale.
+    scenes:
+      - id: arrival
+        title: The Warden's Request
+        map: market
+        reveal: [steps, row]
+        read_aloud: >
+          You've come for the market. Warden Rask finds you before your feet are dry. "You're explorers. Good. A
+          Linking Book was stolen from the Guild Hall an hour ago. I want it back before the lanterns go out."
+        goal: Learn about the theft and choose where to start.
+        gm_notes: >
+          Rask suspects Hollis ("the Guild wanted to keep it"). Rumours on the Row: Quill is selling a D'ni Book
+          tonight. Let the players pick their own route through the market.
+        aspects: ["Until the Lanterns Burn Out"]
+        npcs: [Warden Ilenne Rask]
+        compel_ideas:
+          - "An explorer with a dislike of authority bristles at Rask and talks back (she becomes less helpful)."
+        if_stuck:
+          - "A child with a paper lantern says she saw 'the tea lady' near the Guild Hall's back door."
+        ends_when: The explorers have a first lead.
+      - id: suspects
+        title: Three Suspects
+        map: market
+        reveal: [guild]
+        read_aloud: >
+          The night goes on around you: music, lights, the smell of roasting crab. Somewhere in all of it is one
+          small Book.
+        goal: Investigate the Guild Hall, the kiln, the alley and the teahouse.
+        gm_notes: >
+          Free investigation. Each location gives one or two clues (see the GM intro). Run a deduction when they have
+          four or more clues: "Who took the Book, and why?" The forgery makes a good mid-point twist.
+        aspects: ["Everyone Has Heard Something", "Too Good to Be True"]
+        npcs: [Hollis Tane, Quill]
+        compel_ideas:
+          - "A greedy or curious explorer is tempted to buy Quill's Book 'just to be sure'."
+          - "Hollis, desperate, tries to confess to a crime he didn't commit."
+        if_stuck:
+          - "The bell-keeper mentions the guildmaster rang the eighth bell as usual, so he wasn't in the hall."
+          - "Eshra sends a boy with a message: 'The tea is getting cold.'"
+        ends_when: The explorers know Quill's Book is fake and suspect Eshra.
+      - id: quill
+        title: Chase Along the Row
+        map: market
+        read_aloud: >
+          Quill sees your faces and understands. He smiles, bows, and runs.
+        goal: Catch Quill (optional), or let him go.
+        gm_notes: >
+          An optional action scene: a chase through the crowd (Athletics or Finesse, three exchanges). Catching him
+          gets a confession about the forgery and the tip about Eshra asking after Books a month ago.
+        aspects: ["Crowded Stalls", "A Ready Escape Route"]
+        npcs: [Quill]
+        ends_when: Quill is caught or gone.
+
+  - title: "Chapter 2: The Last Apprentice"
+    summary: Tea with a thief, and a choice by the lake.
+    scenes:
+      - id: tea
+        title: Tea at the Copper Kettle
+        map: market
+        reveal: [teahouse]
+        read_aloud: >
+          The teahouse is empty but for Eshra and a pot of tea with exactly enough cups for all of you.
+        goal: Hear Eshra's story.
+        gm_notes: >
+          She doesn't deny it. She tells of her grandmother, the Guild's last apprentice, and the Age the Guild families
+          went to rest in. She means to go tonight, while the lake glows. Let the players ask everything.
+        aspects: ["My Grandmother's Stories Were True", "Tea Before Questions"]
+        npcs: [Eshra]
+        if_stuck:
+          - "Eshra shows them the Book's panel: a quiet valley of lamps under a twilight sky."
+        ends_when: The explorers know what Eshra wants.
+      - id: lake
+        title: By the Glowing Lake
+        map: market
+        reveal: [shrine]
+        read_aloud: >
+          The lanterns are going out one by one. At the water's edge, under the leaning bell tower, the Warden is
+          waiting, and so is an old woman with a Book in her arms.
+        goal: Decide what happens to the Book, and to Eshra.
+        gm_notes: >
+          Rask, Hollis and Eshra together. A social conflict if the explorers argue for Eshra (vs Rask's Will 3);
+          concrete proposals work: an explorer goes with her and returns with a copy of the Age's description, the
+          Guild keeps a return Book, the Council records the Age. Award a milestone.
+        aspects: ["The Lake Glows Like a Coal", "Every Book Is Council Property"]
+        npcs: [Warden Ilenne Rask, Hollis Tane, Eshra]
+        ends_when: The last lantern goes out.

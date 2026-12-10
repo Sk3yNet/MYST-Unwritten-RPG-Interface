@@ -1,0 +1,347 @@
+# The Unfinished Age: an adventure for Unwritten Table. Original fan content.
+# Three chapters, six scenes, two maps; two or three sessions for 2-5 explorers. A moral puzzle about writing.
+title: The Unfinished Age
+summary: >
+  A Restoration archivist has unsealed the house of a D'ni Writer who died mid-sentence, the night before the Fall.
+  On the desk lies the Descriptive Book he never finished. Its people are still inside, and its ink is fading.
+players: 2-5 explorers
+length: 2-3 sessions
+book:
+  spine: The Unfinished Age
+  volume: "Vol. VIII"
+  color: "#2e2418"
+  cover: handouts/cover.svg
+  preview: handouts/preview.svg
+gm_intro: |
+  **The story in one breath.** Master Kerath was a Guild Writer who saw the Fall coming. In secret he began writing
+  a refuge Age, a hidden valley where common D'ni families could flee. He died at his desk mid-sentence. The Age he
+  wrote exists, but only as far as he wrote it: half a village, a bridge that ends in air, a sky with no sun, and
+  people who are only partly described. The Book's ink is now failing, and the Age is fading with it.
+
+  **The twist.** Kerath's people aren't D'ni refugees: the refugees never arrived. They are people the Age itself
+  supplied to match his words ("a woman who keeps the bridge", "a child who asks why"). They are real, and they will
+  vanish when the ink fails. The explorers can't safely add text to a D'ni Book (contradictions tear Ages apart), but
+  Kerath left drafts, and his last sentence is still waiting to be finished.
+
+  **The choice.** At the end the explorers decide, and there is no single right answer:
+  * **Resolve the contradictions** and stabilise the Age as it is: small, strange and incomplete, but lasting.
+  * **Bring the people out** through a Linking Book to the cavern, where they may fade without their Age.
+  * **Finish the last sentence** from Kerath's drafts: a great risk (Research and Will vs Epic +7, teamwork) that, if
+    it works, gives the valley its sun.
+
+  **The shape of play.**
+  * **Chapter 1, The Sealed House:** explore Kerath's study, his ink cellar and his library of drafts.
+  * **Chapter 2, Half a World:** link into the Draft Age and meet its people.
+  * **Chapter 3, The Last Sentence:** face the Contradiction Tower and make the choice.
+
+  **Contradictions.** Wherever Kerath wrote two things that can't both be true, the Age flickers. Give these areas
+  an aspect such as "Both Stone and Glass" that anyone can invoke, against anyone, at any time.
+
+npcs:
+  - name: Archivist Selm Ardo
+    high_concept: Restoration Archivist Who Opened the Wrong Door
+    aspects: ["This Is the Find of a Lifetime", "I Should Have Waited for the Guild"]
+    skills: {Research: 4, Notice: 3, Rapport: 2}
+    gm_notes: >
+      Brings the explorers in. Eager, careful, and terrified of being blamed if the Book is damaged. He wants it
+      stabilised and brought to the Restoration's archive. Not a villain, but he treats the people inside as data.
+  - name: The Woman Without a Name
+    high_concept: Bridge-Keeper Kerath Never Named
+    aspects: ["Keeper of a Bridge to Nowhere", "I Know I Am Unfinished"]
+    skills: {Will: 4, Empathy: 3, Notice: 3, Athletics: 2}
+    gm_notes: >
+      Calm, wry, entirely aware she is a sentence. Kerath wrote "a woman who keeps the bridge" and nothing else, so
+      she has no name, no past and no face until someone looks closely. She asks the explorers to name her.
+  - name: Tavi
+    high_concept: The Child Who Asks Why
+    aspects: ["Why Is There No Sun?", "Follows Strangers Everywhere"]
+    skills: {Notice: 3, Stealth: 3, Provoke: 2}
+    gm_notes: >
+      Written as "a child who asks why". Asks the explorers hard questions in all seriousness: why there's no sun, why
+      the bridge stops, what happens when the ink runs out. Leads them to the margin and the tower.
+  - name: Master Kerath (in his drafts)
+    high_concept: Dead Writer Speaking Through Crossed-Out Lines
+    aspects: ["A Refuge for the Common Folk", "Not Enough Time"]
+    skills: {Research: 5, Craft: 4}
+    gm_notes: >
+      Never appears, but his drafts, notes to himself and crossed-out lines tell his story. His last sentence breaks
+      off: "And over the valley rose a sun that". The drafts in the library hold three different endings.
+
+maps:
+  - id: study
+    name: Kerath's Study
+    file: maps/study.svg
+    start_revealed: [door]
+    areas:
+      - id: door
+        name: The Sealed Door
+        teaser: A Guild seal
+        shape: "154,584 366,584 366,696 154,696"
+        read_aloud: >
+          A narrow house in the Writers' quarter, its door sealed with Guild wax three hundred years old. Archivist
+          Ardo has already broken it. Inside, dust lies untouched on the stairs.
+        gm_notes: The way in. Ardo explains what he found and why he called the explorers rather than the Guild.
+        hooks:
+          - {text: "Read the seal", skill: Research, action: discover}
+          - {text: "Look for footprints in the dust", skill: Notice, action: discover}
+        aspects: ["Dust Three Hundred Years Deep"]
+        exits: [study]
+      - id: study
+        name: The Writing Room
+        teaser: A desk and chair
+        shape: "394,374 666,374 666,546 394,546"
+        read_aloud: >
+          A small room crowded with books. The chair is pushed back as if someone stood up a moment ago. A pen lies
+          across a blotter, its nib dried black.
+        gm_notes: Kerath's last hours. A dated note on the blotter (Research) puts his death on the night before the Fall.
+        hooks:
+          - {text: "Search the room", skill: Notice, action: discover}
+          - {text: "Read the note on the blotter", skill: Research, action: discover}
+        aspects: ["Stood Up a Moment Ago"]
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [door, cellar, library, desk]
+      - id: cellar
+        name: The Ink Cellar
+        teaser: Dry vats
+        shape: "271,279 261,302 233,320 192,331 148,331 107,320 79,302 69,279 79,256 107,238 148,227 192,227 233,238 261,256"
+        read_aloud: >
+          Steps down into a cool cellar of stone vats. Most are dry, cracked at the bottom. One still holds a finger's
+          depth of ink that smells of iron and pine.
+        gm_notes: >
+          The source of the Book's ink. Analysing it (Experiment vs Good +3) shows the Book's ink is fading from the last
+          page backwards. The remaining ink is enough for one sentence, no more.
+        hooks:
+          - {text: "Analyse the ink", skill: Experiment, action: discover}
+          - {text: "Save what's left", skill: Craft, action: advantage}
+        aspects: ["Enough Ink for One Sentence"]
+        secrets: ["The Book fades from the last page backwards. Days, not weeks."]
+        discover: {difficulty: 2, skills: [Notice, Experiment], action: discover}
+        exits: [study]
+      - id: library
+        name: The Library of Drafts
+        teaser: Shelves of paper
+        shape: "714,224 966,224 966,376 714,376"
+        read_aloud: >
+          Shelves of loose pages, bundled and labelled in a tiny hand: Valley, first attempt. Valley, second attempt.
+          Sky, do not use. People?
+        gm_notes: >
+          Kerath's drafts. Research vs Good +3 finds his three endings for the last sentence ("a sun that never sets",
+          "a sun that rises over the bridge", "a sun that the child named"), and his worries about contradictions.
+        hooks:
+          - {text: "Find the endings", skill: Research, action: discover}
+          - {text: "Read his notes to himself", skill: Empathy, action: discover}
+        aspects: ["Sky, Do Not Use", "Three Endings and No Time"]
+        secrets: ["The three endings Kerath drafted for his last sentence."]
+        discover: {difficulty: 2, skills: [Research], action: discover}
+        exits: [study]
+      - id: desk
+        name: The Descriptive Book
+        teaser: An open Book
+        shape: "694,534 916,534 916,686 694,686"
+        read_aloud: >
+          On a reading desk lies an open Book bound in grey leather. The page is full to the last line, which stops
+          mid-word. In the linking panel, a valley under a sky the colour of paper.
+        gm_notes: The way into the Draft Age. Ardo will not go himself; he'll keep watch on the Book.
+        hooks:
+          - {text: "Study the panel", skill: Surveying, action: discover}
+          - {text: "Read the last page", skill: Research, action: discover}
+        aspects: ["Stops Mid-Word"]
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [study]
+
+  - id: draft
+    name: Kerath's Draft
+    file: maps/draft.svg
+    start_revealed: [stair]
+    areas:
+      - id: stair
+        name: The Arrival Stair
+        teaser: Stone steps
+        shape: "236,619 227,639 204,656 169,665 131,665 96,656 73,639 64,619 73,599 96,582 131,573 169,573 204,582 227,599"
+        read_aloud: >
+          You link onto stone steps that are perfectly real for a few metres and then simply less so, the way a
+          drawing gets lighter at the edges. The sky is the colour of paper.
+        gm_notes: >
+          Teach the rule: what Kerath described is solid; what he didn't is blank. Blank space can't be walked on.
+        hooks:
+          - {text: "Test where the world ends", skill: Surveying, action: discover}
+        aspects: ["A Sky the Colour of Paper"]
+        exits: [village]
+      - id: village
+        name: Half a Village
+        teaser: Houses
+        shape: "324,414 586,414 586,556 324,556"
+        read_aloud: >
+          A village street: two houses complete to the last tile, a third with a door and no walls, a well with no
+          bottom. People look up from their work. One of them is a small child, who asks you why you are in colour.
+        gm_notes: >
+          Tavi and the villagers. Each villager has only what Kerath wrote ("a baker", "an old man who sings").
+          Talking with them (Empathy) reveals they are real, feel, and know they are fading.
+        hooks:
+          - {text: "Talk to the villagers", skill: Empathy, action: discover}
+          - {text: "Answer Tavi's questions", skill: Rapport, action: advantage}
+        aspects: ["A Door With No House", "They Know They Are Fading"]
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [stair, bridge, margin, folly]
+      - id: bridge
+        name: The Bridge to Nowhere
+        teaser: A bridge ending in air
+        shape: "594,594 866,594 866,670 594,670"
+        read_aloud: >
+          A fine stone bridge leaps out over nothing and stops halfway, its last stone hanging in the air. A woman sits
+          on that stone with her legs over the edge, watching the blank.
+        gm_notes: >
+          The Woman Without a Name. Kerath wrote the bridge and the woman, but not the far bank. She asks for a name.
+          Giving one (and meaning it) makes her a little more real: a boost for whoever names her.
+        hooks:
+          - {text: "Ask her what she remembers", skill: Empathy, action: discover}
+          - {text: "Give her a name", skill: Rapport, action: advantage}
+        aspects: ["Keeper of a Bridge to Nowhere", "The Last Stone Hangs in the Air"]
+        discover: {difficulty: 2, skills: [Notice, Athletics], action: discover}
+        exits: [village, sentence]
+      - id: margin
+        name: The Margin
+        teaser: A blank edge
+        shape: "251,259 241,282 213,300 172,311 128,311 87,300 59,282 49,259 59,236 87,218 128,207 172,207 213,218 241,236"
+        read_aloud: >
+          The valley ends in a white edge like the margin of a page. Words float in the air here, faint, crossed out:
+          a tree that grows sideways, a river that runs uphill.
+        gm_notes: >
+          Kerath's crossed-out ideas, half-alive. They show what happens when text contradicts itself: the sideways tree
+          flickers between two shapes. A safe place to learn the danger (Experiment vs Fair +2).
+        hooks:
+          - {text: "Read the crossed-out words", skill: Research, action: discover}
+          - {text: "Watch a contradiction flicker", skill: Experiment, action: discover}
+        aspects: ["Crossed Out But Not Gone"]
+        discover: {difficulty: 2, skills: [Notice, Research], action: discover}
+        exits: [village]
+      - id: folly
+        name: The Contradiction Tower
+        teaser: A flickering tower
+        shape: "691,279 682,300 657,317 620,327 580,327 543,317 518,300 509,279 518,258 543,241 580,103 620,103 657,241 682,258"
+        read_aloud: >
+          A tower that is stone, and glass, and stone, faster than you can blink. Kerath wrote it twice and never
+          chose. The ground around it shudders each time it changes.
+        gm_notes: >
+          The danger. The tower's contradiction is spreading. Resolving it means choosing one description and convincing
+          the Age (Will vs Great +4 at the tower's base, while it flickers). Failure costs the Age a house in the village.
+        hooks:
+          - {text: "Choose what the tower is", skill: Will, action: overcome}
+          - {text: "Find which version came first", skill: Research, action: discover}
+        aspects: ["Both Stone and Glass", "The Ground Shudders"]
+        discover: {difficulty: 3, skills: [Surveying, Notice], action: discover}
+        exits: [village, sentence]
+      - id: sentence
+        name: The Last Sentence
+        teaser: An unfinished line
+        shape: "961,409 951,433 923,452 882,463 838,463 797,452 769,433 759,409 769,385 797,366 838,355 882,355 923,366 951,385"
+        read_aloud: >
+          At the top of the valley, a platform of blank white. On it, written in the air in letters as tall as you,
+          Kerath's last words: "And over the valley rose a sun that". The air after them waits.
+        gm_notes: >
+          The climax and the choice (see the introduction). Finishing the sentence means writing in the Descriptive Book
+          back in the study with the cellar's ink while others hold the Age steady here: plan it across both maps.
+        hooks:
+          - {text: "Read the unfinished line", skill: Research, action: discover}
+          - {text: "Hold the Age steady", skill: Will, action: advantage}
+        aspects: ["The Air After Them Waits"]
+        discover: {difficulty: 3, skills: [Notice], action: discover}
+        exits: [bridge, folly]
+
+handouts: []
+
+chapters:
+  - title: "Chapter 1: The Sealed House"
+    summary: Explore Kerath's house and find the unfinished Book.
+    scenes:
+      - id: house
+        title: The Sealed House
+        map: study
+        reveal: [door, study]
+        read_aloud: >
+          "No one has been in here since the night before the Fall," Archivist Ardo whispers. "I've found a Book. An
+          unfinished one. And when I opened it, someone on the other side looked back at me."
+        goal: Learn who Kerath was and what he was writing.
+        gm_notes: Let the house tell its story through objects. Ardo hovers, anxious, and asks them not to touch the Book yet.
+        aspects: ["Dust Three Hundred Years Deep"]
+        npcs: [Archivist Selm Ardo]
+        if_stuck:
+          - "A loose page drifts down from the library: 'For the families who have no Guild.'"
+        ends_when: The explorers reach the Descriptive Book.
+      - id: ink
+        title: The Fading Ink
+        map: study
+        reveal: [cellar, library, desk]
+        read_aloud: >
+          On the last page of the Book, as you watch, a word fades to nothing.
+        goal: Understand the danger and find Kerath's drafts.
+        gm_notes: >
+          The clock starts: the Book is fading backwards. Track it as a countdown of 6 boxes, one ticked per scene and
+          per failed roll in the Draft Age. At 6, the village goes. The cellar's ink and the library's endings are tools.
+        aspects: ["Enough Ink for One Sentence", "Three Endings and No Time"]
+        ends_when: The explorers link into the Draft Age.
+
+  - title: "Chapter 2: Half a World"
+    summary: Meet the people of the unfinished Age.
+    scenes:
+      - id: village
+        title: Why Are You in Colour?
+        map: draft
+        reveal: [stair, village]
+        read_aloud: >
+          A child stands in front of you with her head on one side. "Why are you in colour?" she asks. "Why is there no
+          sun? Are you the one who writes us?"
+        goal: Meet the villagers and learn what they are.
+        gm_notes: >
+          Tavi leads the tour. The emotional point: these people are real. Ardo's view (they're "descriptive
+          artefacts") should start to sound wrong.
+        aspects: ["They Know They Are Fading"]
+        npcs: [Tavi]
+        compel_ideas:
+          - "Tavi follows an explorer somewhere dangerous."
+        if_stuck:
+          - "A house flickers out of existence, with someone's laundry still on the line."
+        ends_when: The explorers understand what the villagers are.
+      - id: bridge
+        title: The Woman on the Bridge
+        map: draft
+        reveal: [bridge, margin]
+        read_aloud: >
+          She doesn't turn around. "You're the first people to come from outside. Does that mean the far bank exists?"
+        goal: Hear the bridge-keeper's side and learn what contradictions do.
+        gm_notes: >
+          She tells them about the tower, which has been flickering faster each day. The margin shows what happens at
+          the end: things that contradict themselves tear free.
+        aspects: ["Keeper of a Bridge to Nowhere", "Crossed Out But Not Gone"]
+        npcs: [The Woman Without a Name]
+        ends_when: The explorers head for the tower.
+
+  - title: "Chapter 3: The Last Sentence"
+    summary: Steady the Age and decide its fate.
+    scenes:
+      - id: tower
+        title: Stone and Glass
+        map: draft
+        reveal: [folly]
+        read_aloud: >
+          The tower changes, and the ground under your feet changes with it.
+        goal: Resolve the Contradiction Tower before it unravels the valley.
+        gm_notes: >
+          A challenge: research which description came first, choose, hold it with Will. Each failure costs the village something.
+        aspects: ["Both Stone and Glass", "The Ground Shudders"]
+        ends_when: The tower is one thing.
+      - id: sentence
+        title: "And Over the Valley Rose a Sun That"
+        map: draft
+        reveal: [sentence]
+        read_aloud: >
+          The words hang in the paper sky. Behind you, the villagers have gathered, and the child is holding the
+          nameless woman's hand.
+        goal: Make the choice.
+        gm_notes: >
+          Present the three options honestly, with Ardo's preference (stabilise and archive) and the villagers' (they
+          want to stay home, and they want a sun). Finishing the sentence needs a team in both Ages at once. Whatever
+          happens, award a major milestone: the explorers decided what an Age is for.
+        aspects: ["The Air After Them Waits"]
+        npcs: [The Woman Without a Name, Tavi, Archivist Selm Ardo]
+        ends_when: The choice is made and its consequences seen.

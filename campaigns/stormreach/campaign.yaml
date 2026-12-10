@@ -1,0 +1,246 @@
+# Stormreach: an adventure for Unwritten Table. Original fan content.
+# Two chapters, five scenes, one map; a one-shot (one long session) for 2-5 explorers. A rescue against the clock.
+title: Stormreach
+summary: >
+  On the Age of Vehnar a storm has blown for as long as anyone knows. A Restoration crew went there to harvest its
+  lightning for the cavern's lamps, and their return Book was struck and cracked. Four people are stranded on a
+  tower of iron catwalks above a raging sea, and the storm is getting worse.
+players: 2-5 explorers
+length: 1 session
+book:
+  spine: Stormreach
+  volume: "Vol. VI"
+  color: "#26343f"
+  cover: handouts/cover.svg
+  preview: handouts/preview.svg
+gm_intro: |
+  **The story in one breath.** The Reach is a D'ni lightning station on sea stacks in Vehnar's endless storm: an
+  array of rods catches lightning, a hall of capacitors stores it, and a beacon signals ships that no longer come.
+  A Restoration crew of four repaired it to send power home to the cavern. Three days ago lightning struck the
+  Storm Cellar, cracked the panel of their return Book and flooded the room.
+
+  **The twist.** The station is feeding the storm. Every charge the capacitors draw pulls more lightning down, and
+  the overcharged rods now attract a "great storm" that will tear the Reach apart in a few hours. To save everyone,
+  the crew must discharge the capacitors into the sea, giving up the power they came for.
+
+  **The shape of play.** It's a rescue with a timer. Use a **storm track** of 8 boxes on the scene board: tick one
+  box each time an explorer takes a slow or noisy action or a roll fails, and two on a fumble. At 4, the great storm
+  arrives (aspect: "The Great Storm Has Come"); at 8, the Reach starts to fall apart, so get everyone out.
+  * **Chapter 1, Into the Storm:** link in, cross the catwalks, find the crew and learn what's wrong.
+  * **Chapter 2, The Great Storm:** split up to discharge the capacitors, guide the crew down from the beacon and the
+    rods, and repair (or replace) the cracked Book in the flooded cellar.
+
+  The rods strike in a fixed order (1, 3, 2, 5, 4, then a gap), which a sharp explorer can count (Notice) to time
+  crossings safely. Give it as a reward for paying attention.
+
+npcs:
+  - name: Chief Ama Okoro
+    high_concept: Crew Chief Who Won't Leave Anyone Behind
+    aspects: ["Power for the Cavern Lamps", "Last One Off the Tower"]
+    skills: {Engineering: 4, Will: 3, Athletics: 2, Rapport: 2}
+    gm_notes: >
+      Found in Capacitor Hall, trying to bleed off charge by hand. She knows the station well and will argue against
+      discharging until shown the storm's link to the capacitors (Engineering or a deduction).
+  - name: Pim Haldane
+    high_concept: Engineer With a Broken Leg and a Joke for Everything
+    aspects: ["Can't Walk, Can Talk You Through It"]
+    skills: {Engineering: 4, Craft: 3, Rapport: 2}
+    gm_notes: In the crew quarters. Needs carrying (Athletics) but can coach anyone through a repair over the radio.
+  - name: Nell Ruiz
+    high_concept: Surveyor Stuck at the Top of the Beacon
+    aspects: ["Afraid of Heights, Up a Tower", "Someone Has to Signal"]
+    skills: {Surveying: 4, Notice: 3, Athletics: 1}
+    gm_notes: She climbed up to signal for help when the Book broke and froze there. Talk her down (Empathy, Good +3).
+  - name: Corran Fisk
+    high_concept: Quiet Archivist Trying to Fix the Book
+    aspects: ["A Cracked Panel Can Still Be Read", "Water Rising Around My Knees"]
+    skills: {Research: 4, Craft: 2, Will: 2}
+    gm_notes: >
+      In the flooded Storm Cellar with the cracked Book, holding it above the water. He believes it can be fixed
+      with a clean panel from the explorers' own Book. It can't: the explorers' own Book is the way out.
+
+maps:
+  - id: reach
+    name: The Reach
+    file: maps/reach.svg
+    start_revealed: [landing]
+    areas:
+      - id: landing
+        name: The Landing Stage
+        teaser: An iron platform
+        shape: "256,609 247,629 224,646 189,655 151,655 116,646 93,629 84,609 93,589 116,572 151,563 189,563 224,572 247,589"
+        read_aloud: >
+          Wind hits you like a wall. You are on an iron platform slick with rain, thirty metres above a sea that
+          heaves white and black. Lightning stands on the horizon in columns. A catwalk leads into the dark.
+        gm_notes: The arrival. The explorers' own Linking Book is their only way home for everyone; keep it dry.
+        hooks:
+          - {text: "Rope everyone together", skill: Survival, action: advantage}
+          - {text: "Count the seconds between strikes", skill: Notice, action: discover}
+        aspects: ["Wind Like a Wall", "Rain Sideways"]
+        exits: [catwalk]
+      - id: catwalk
+        name: The Long Catwalk
+        teaser: A swaying walkway
+        shape: "294,464 556,464 556,545 294,545"
+        read_aloud: >
+          A narrow iron walkway with a single rail, swaying between the stacks. Lightning rods flank it every ten
+          paces, humming.
+        gm_notes: >
+          Crossing: Athletics vs Fair +2, or Good +3 after the great storm arrives. Counting strikes helps.
+        hooks:
+          - {text: "Time the crossing between strikes", skill: Notice, action: advantage}
+          - {text: "Cross quickly", skill: Athletics, action: overcome}
+        aspects: ["One Rail and a Long Drop"]
+        discover: {difficulty: 1, skills: [Notice, Athletics], action: discover}
+        exits: [landing, quarters, capacitor]
+      - id: quarters
+        name: Crew Quarters
+        teaser: A lit window
+        shape: "104,224 316,224 316,371 104,371"
+        read_aloud: >
+          A squat iron cabin, one window glowing. Inside, a man with a splinted leg looks up from a radio set and
+          grins. "Oh, thank goodness. Visitors. Mind the puddle."
+        gm_notes: Pim. He explains the broken Book and where everyone is, and has the station's radio.
+        hooks:
+          - {text: "Get Pim's account", skill: Rapport, action: discover}
+          - {text: "Rig a stretcher", skill: Craft, action: advantage}
+        aspects: ["Can't Walk, Can Talk You Through It"]
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [catwalk, rods]
+      - id: capacitor
+        name: Capacitor Hall
+        teaser: A humming hall
+        shape: "624,414 866,414 866,566 624,566"
+        read_aloud: >
+          A long hall of glass jars as tall as people, each crawling with blue light. The air tastes of metal. A
+          woman in a rubber coat is turning a release valve by hand, sweating.
+        gm_notes: >
+          Ama Okoro. The capacitors are overcharged. Discharging them into the sea calms the storm (Engineering vs
+          Great +4; teamwork with Ama). Learning the link between charge and storm: Engineering or a deduction.
+        hooks:
+          - {text: "Read the charge gauges", skill: Engineering, action: discover}
+          - {text: "Open the sea discharge", skill: Engineering, action: overcome}
+        aspects: ["Jars Crawling With Blue Light", "Power for the Cavern Lamps"]
+        secrets: ["Every charge the capacitors draw pulls the storm closer."]
+        discover: {difficulty: 2, skills: [Engineering, Notice], action: discover}
+        exits: [catwalk, rods, cellar]
+      - id: rods
+        name: The Rod Array
+        teaser: A forest of rods
+        shape: "591,259 580,285 549,305 505,317 455,317 411,305 380,285 369,259 380,233 411,213 455,201 505,201 549,213 580,233"
+        read_aloud: >
+          A round platform bristling with tall copper rods. Every few seconds one of them takes a bolt with a crack
+          that you feel in your teeth.
+        gm_notes: >
+          The rods fire in order 1, 3, 2, 5, 4, then a pause. Crossing safely needs the pattern (Notice, Good +3) or
+          luck (Athletics, Great +4). Being struck: a moderate consequence at least.
+        hooks:
+          - {text: "Learn the order of the strikes", skill: Notice, action: discover}
+          - {text: "Earth the rods", skill: Engineering, action: overcome}
+        aspects: ["One, Three, Two, Five, Four"]
+        secrets: ["The rods strike 1, 3, 2, 5, 4, then pause."]
+        discover: {difficulty: 3, skills: [Notice, Surveying], action: discover}
+        exits: [quarters, capacitor, beacon]
+      - id: beacon
+        name: The Beacon Top
+        teaser: A light on a tower
+        shape: "901,294 893,314 871,331 838,340 802,340 769,331 747,314 739,294 747,274 769,257 802,132 838,132 871,257 893,274"
+        read_aloud: >
+          A ladder climbs the outside of the tower to a cage of iron around a great lamp. Someone is clinging to
+          the cage, eyes shut, signalling with a hand-lamp at a sea with no ships on it.
+        gm_notes: Nell. Talk her down (Empathy vs Good +3) and help her climb (Athletics).
+        hooks:
+          - {text: "Talk Nell down", skill: Empathy, action: overcome}
+          - {text: "Climb up after her", skill: Athletics, action: overcome}
+        aspects: ["Afraid of Heights, Up a Tower"]
+        discover: {difficulty: 2, skills: [Athletics, Notice], action: discover}
+        exits: [rods]
+      - id: cellar
+        name: The Storm Cellar
+        teaser: Stairs into water
+        shape: "934,619 926,639 902,656 869,665 831,665 798,656 774,639 766,619 774,599 798,582 831,573 869,573 902,582 926,599"
+        read_aloud: >
+          Stairs go down into black water. At the bottom, waist-deep, a thin man holds a Linking Book above his head.
+          Its panel is cracked across, flickering.
+        gm_notes: >
+          Corran and the broken Book. It cannot be fixed here. The explorers must persuade him to leave it (or carry
+          it out for the Restoration's archivists) and get everyone out through their own Book.
+        hooks:
+          - {text: "Persuade Corran to let the Book go", skill: Empathy, action: overcome}
+          - {text: "Study the cracked panel", skill: Research, action: discover}
+        aspects: ["Water Rising Around My Knees", "A Cracked Panel Can Still Be Read"]
+        discover: {difficulty: 2, skills: [Notice], action: discover}
+        exits: [capacitor]
+
+handouts: []
+
+chapters:
+  - title: "Chapter 1: Into the Storm"
+    summary: Link in, cross the catwalks, find the crew.
+    scenes:
+      - id: arrival
+        title: The Landing Stage
+        map: reach
+        reveal: [landing, catwalk]
+        read_aloud: >
+          The distress message came on a scrap of paper pushed through a Linking Book by someone's shaking hand:
+          "Book cracked. Four of us. Storm worse every hour. Please." You link with a Book of your own.
+        goal: Reach the crew.
+        gm_notes: Set up the storm track (8 boxes) on the scene board and explain it. Then let the wind do its work.
+        aspects: ["Wind Like a Wall", "Rain Sideways"]
+        compel_ideas:
+          - "An explorer who hates heights freezes at the edge of the catwalk."
+        if_stuck:
+          - "A light flashes from the crew quarters' window: someone saw them arrive."
+        ends_when: The explorers find Pim.
+      - id: briefing
+        title: What Pim Knows
+        map: reach
+        reveal: [quarters]
+        read_aloud: >
+          Pim turns the radio up. Through the static, two voices: one calm and stubborn, one small and frightened.
+        goal: Learn where everyone is and what's wrong with the station.
+        gm_notes: >
+          Pim knows: Ama is in Capacitor Hall, Nell is up the beacon, Corran is in the flooded cellar with the Book.
+          He suspects the storm is worse "since we brought the capacitors up to full". The explorers make a plan.
+        aspects: ["Can't Walk, Can Talk You Through It"]
+        npcs: [Pim Haldane]
+        if_stuck:
+          - "Pim: 'Lightning loves a full jar. We've got forty full jars.'"
+        ends_when: The explorers split up or set out together.
+
+  - title: "Chapter 2: The Great Storm"
+    summary: Discharge the station, bring everyone down, and get out.
+    scenes:
+      - id: storm
+        title: The Great Storm
+        map: reach
+        reveal: [capacitor, rods]
+        read_aloud: >
+          The sky goes white and stays white. Every rod on the Reach sings at once.
+        goal: Save the crew and calm the storm.
+        gm_notes: >
+          The climax: run it as a challenge with simultaneous tasks (discharge the capacitors with Ama, talk Nell
+          down from the beacon, carry Pim, get Corran out of the cellar). Tick the storm track as they go. Ama must be
+          persuaded to give up the power (Rapport, or show her the gauges).
+        aspects: ["The Great Storm Has Come", "Jars Crawling With Blue Light"]
+        npcs: [Chief Ama Okoro, Nell Ruiz, Corran Fisk, Pim Haldane]
+        compel_ideas:
+          - "Ama's 'Last One Off the Tower': she stays behind to finish the discharge herself."
+          - "Corran won't leave the cracked Book."
+        if_stuck:
+          - "A bolt hits the capacitor hall and every jar flares brighter: the link is obvious."
+        ends_when: The capacitors are discharged or the storm track is full.
+      - id: home
+        title: Home
+        map: reach
+        reveal: [cellar, beacon]
+        read_aloud: >
+          Six, seven, eight of you crowd onto the landing stage around one open Book, the storm easing or raging
+          behind you.
+        goal: Link everyone out.
+        gm_notes: >
+          If the storm was calmed, the sky breaks open for the first time in living memory: a single star. If not, a
+          last overcome to reach the landing (Athletics, Good +3). Award a milestone, significant if everyone made it.
+        aspects: ["A Single Star"]
+        ends_when: Everyone links home.

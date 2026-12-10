@@ -1,6 +1,9 @@
-VERSION = "0.4.1"
+VERSION = "0.5.0"
 
 CHANGES = [
+    ("0.5.0", "2026-12-10", "Six new adventures on the shelf: The Clockwork Orchard, The Lantern Market, The Glass "
+                            "Desert, Stormreach, The Echoing Deep and The Unfinished Age, each with maps, a story "
+                            "outline, NPCs and scenes, plus base images and prompts for painting their maps."),
     ("0.4.1", "2026-10-28", "The Age of Seleshva is now a painted map. Picture maps can keep scenery clear of fog "
                             "(a horizon, open sky) and place their legend where it hides nothing."),
     ("0.4.0", "2026-10-28", "Picture maps: a map can be a painted or generated image (PNG, JPEG, WebP). Players' copies "

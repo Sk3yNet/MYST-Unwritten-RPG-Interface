@@ -1,0 +1,336 @@
+# The Glass Desert: an adventure for Unwritten Table. Original fan content.
+# Three chapters, six scenes, two maps; two or three sessions for 2-5 explorers. Survival, history and a hard choice.
+title: The Glass Desert
+summary: >
+  A Restoration survey team went to the Age of Iskaran to study an old D'ni lens array and stopped writing home.
+  The explorers follow them across a desert of sand and glass, where mirages show what the land used to be, to a
+  buried observatory and the great lens that made the desert.
+players: 2-5 explorers
+length: 2-3 sessions
+book:
+  spine: Glass Desert
+  volume: "Vol. V"
+  color: "#8a4a1e"
+  cover: handouts/cover.svg
+  preview: handouts/preview.svg
+gm_intro: |
+  **The story in one breath.** Long ago the D'ni built a lens array in Iskaran to make glass for the city: mirrors on
+  the plain gathered sunlight into a focusing lens in an observatory, which melted sand into glass. Over centuries
+  the concentrated heat dried the grasslands and turned them into desert. The Wind-Readers, nomads who live from
+  oasis to oasis, call the observatory "the Eye" and keep away from it.
+
+  **What happened to the survey team.** Three surveyors linked in two months ago. Their leader, Dr. Oriel Vance,
+  realised the array could still work and that its glass could rebuild the cavern city cheaply. She restarted it.
+  The heat killed the nearest oasis. Teo Marsh, the youngest, fled to the Wind-Readers and has been living with
+  them; the third, Imogen Hale, is ill with heatstroke in the observatory's quarters. Vance is in the Focusing
+  Chamber, tuning the lens, convinced she is doing good.
+
+  **The shape of play.**
+  * **Chapter 1, The Glass Road:** arrive, cross the dunes, meet the Wind-Readers and Teo, and see the Mirage Oasis
+    replay a green past (the glass holds old light).
+  * **Chapter 2, The Buried Observatory:** go down into the Eye, find Imogen and the survey records, and learn what
+    the array did to the land.
+  * **Chapter 3, The Eye:** confront Vance in the Focusing Chamber. Shatter the lens (Iskaran slowly greens; no cheap
+    glass for the city), turn it to a safe low setting (a compromise that needs real Engineering), or leave it.
+
+npcs:
+  - name: Teo Marsh
+    high_concept: Youngest Surveyor, Adopted by the Wind
+    aspects: ["I Ran and Left Them There", "Learning the Wind-Readers' Ways"]
+    skills: {Survival: 3, Surveying: 3, Empathy: 2, Athletics: 2}
+    gm_notes: Guilty, sunburnt, much wiser than two months ago. Knows the way to the Eye and what Vance did.
+  - name: Elder Sahu
+    high_concept: Wind-Reader Elder Who Remembers the Grass
+    aspects: ["The Eye Burns What It Sees", "Hospitality Is the Law of the Sand"]
+    skills: {Survival: 5, Will: 4, Empathy: 3}
+    gm_notes: >
+      Her people's songs describe "the green time". She will guide the explorers to the Mirage Oasis and the
+      array but not into the Eye. She asks only that they "close the Eye".
+  - name: Dr. Oriel Vance
+    high_concept: Brilliant Surveyor Who Has Stopped Listening
+    aspects: ["Glass Enough to Rebuild a City", "The Numbers Don't Lie"]
+    skills: {Engineering: 4, Research: 4, Will: 3, Provoke: 2}
+    gm_notes: >
+      Not a villain. She has calculations showing the array could rebuild whole districts of the cavern. She has
+      not looked at the oasis. Show her the Mirage or the dead oasis and she may break; argue numbers and she wins.
+  - name: Imogen Hale
+    high_concept: Feverish Surveyor With the Records
+    aspects: ["Too Hot to Think", "Kept Every Note"]
+    skills: {Research: 3, Medicine: 2}
+    gm_notes: Needs care (Medicine vs Fair +2). Once lucid, she has the team's notes and the old D'ni survey log.
+
+maps:
+  - id: dunes
+    name: The Glass Road
+    file: maps/dunes.svg
+    start_revealed: [obelisk]
+    areas:
+      - id: obelisk
+        name: The Arrival Obelisk
+        teaser: A standing stone
+        shape: "254,609 246,629 222,646 189,655 151,655 118,646 94,629 86,609 94,589 118,572 151,563 189,563 222,572 246,589"
+        read_aloud: >
+          Heat, white light, and a wind full of sand that rings when it hits the stone. You stand beside a tall
+          obelisk, its D'ni carving half scoured away. In every direction the dunes glitter.
+        gm_notes: >
+          The arrival point. The survey team's last camp marker is here: a pole with a ragged blue flag and a sealed
+          tin holding Teo's note: "Gone west with the Wind-Readers. Don't trust the Eye."
+        hooks:
+          - {text: "Read the scoured carving", skill: Research, action: discover}
+          - {text: "Search around the obelisk", skill: Notice, action: discover}
+        aspects: ["Heat Like a Hammer", "Sand That Rings"]
+        exits: [caravan]
+      - id: caravan
+        name: The Wind-Reader Camp
+        teaser: Tents and smoke
+        shape: "526,509 514,536 479,558 428,570 372,570 321,558 286,536 274,509 286,482 321,460 372,448 428,448 479,460 514,482"
+        read_aloud: >
+          Low tents of pale cloth, staked against the wind. Camels with glass beads in their harness. People in
+          veils watch you approach; one of them, sunburnt and bearded, is unmistakably from the cavern.
+        gm_notes: >
+          Teo and Elder Sahu. The Wind-Readers offer water and shade first and questions after; refusing hospitality
+          is a grave insult. Teo tells what happened and points to the Eye.
+        hooks:
+          - {text: "Accept the Wind-Readers' hospitality", skill: Rapport, action: advantage}
+          - {text: "Get Teo to tell the whole story", skill: Empathy, action: discover}
+        aspects: ["Hospitality Is the Law of the Sand"]
+        discover: {difficulty: 1, skills: [Survival, Notice], action: discover}
+        exits: [obelisk, glassfield, oasis, lensarray]
+      - id: glassfield
+        name: The Glass Fields
+        teaser: A glittering plain
+        shape: "336,329 324,357 289,380 238,392 182,392 131,380 96,357 84,329 96,301 131,278 182,266 238,266 289,278 324,301"
+        read_aloud: >
+          The sand gives way to a plain of green glass, cracked into plates. Under the glass, perfectly preserved,
+          are grass stems and the tiny skeletons of birds.
+        gm_notes: >
+          Proof of what the array did: the glass is fused grassland. Walking on it is treacherous (Athletics vs Fair
+          +2, or Survival to find a safe route).
+        hooks:
+          - {text: "Study what's trapped in the glass", skill: Research, action: discover}
+          - {text: "Find a safe way across", skill: Survival, action: overcome}
+        aspects: ["Grass Under Glass", "Cracked and Sharp"]
+        secrets: ["The desert was grassland until the array melted it."]
+        discover: {difficulty: 2, skills: [Surveying, Survival], action: discover}
+        exits: [caravan]
+      - id: oasis
+        name: The Mirage Oasis
+        teaser: Shimmering water
+        shape: "661,279 651,303 623,322 582,333 538,333 497,322 469,303 459,279 469,255 497,236 538,225 582,225 623,236 651,255"
+        read_aloud: >
+          A pool ringed with palms, and in the heat-shimmer above it, impossibly, a rolling green plain full of
+          grazing animals. It fades when you blink, and returns when the wind drops.
+        gm_notes: >
+          The ring of glass around the pool holds old light: at the right angle (Notice or Surveying, Good +3) it
+          replays Iskaran before the array. A powerful moment; and the strongest argument to show Vance.
+        hooks:
+          - {text: "Find the angle where the mirage holds", skill: Surveying, action: discover}
+          - {text: "Rest and recover in the shade", skill: Survival, action: advantage}
+        aspects: ["The Glass Remembers", "Cool Water at Last"]
+        secrets: ["The mirage is a true record of Iskaran's past."]
+        discover: {difficulty: 2, skills: [Notice, Surveying], action: discover}
+        exits: [caravan, entrance]
+      - id: lensarray
+        name: The Mirror Plain
+        teaser: Flashing light
+        shape: "936,509 922,539 881,564 822,577 758,577 699,564 658,539 644,509 658,479 699,454 758,441 822,441 881,454 922,479"
+        read_aloud: >
+          Hundreds of tall mirrors on iron stands, all turned toward a dome half-buried in a dune. The air above
+          them wavers with heat. Near the nearest mirror lies a dead oasis: grey palms, a cracked pool.
+        gm_notes: >
+          The array is live. Crossing it is dangerous (Athletics or Finesse vs Great +4 to avoid the focused beams,
+          or Engineering to tilt a row of mirrors aside). The dead oasis is the one Vance's restart killed.
+        hooks:
+          - {text: "Tilt a row of mirrors to make a path", skill: Engineering, action: overcome}
+          - {text: "Dash between the beams", skill: Athletics, action: overcome}
+        aspects: ["Beams That Burn", "A Dead Oasis"]
+        discover: {difficulty: 2, skills: [Surveying, Engineering], action: discover}
+        exits: [caravan, entrance]
+      - id: entrance
+        name: The Buried Dome
+        teaser: A dome in the sand
+        shape: "911,224 902,246 877,264 840,274 800,274 763,264 738,246 729,224 738,202 763,184 800,174 840,174 877,184 902,202"
+        read_aloud: >
+          A great dome of stone and glass rises from the dune like the top of a skull. A shaft leads down into
+          shadow, cool air breathing out of it. Fresh footprints lead in.
+        gm_notes: The way into the observatory (the second map). The Wind-Readers will not come further.
+        aspects: ["The Eye"]
+        discover: {difficulty: 2, skills: [Surveying], action: discover}
+        exits: [oasis, lensarray]
+
+  - id: observatory
+    name: The Buried Observatory
+    file: maps/observatory.svg
+    start_revealed: [shaft]
+    areas:
+      - id: shaft
+        name: The Entrance Shaft
+        teaser: A cool stairwell
+        shape: "261,609 253,629 231,646 198,655 162,655 129,646 107,629 99,609 107,589 129,572 162,563 198,563 231,572 253,589"
+        read_aloud: >
+          A spiral stair winds down through cool stone. Sand has drifted onto every step. At the bottom, survey
+          equipment is stacked neatly beside a cold lamp.
+        aspects: ["Cool at Last"]
+        exits: [gallery]
+      - id: gallery
+        name: The Gallery of Lenses
+        teaser: Rows of glass
+        shape: "294,404 576,404 576,536 294,536"
+        read_aloud: >
+          A long hall lined with lenses on brass stands, each ground for a different purpose. Light from the dome
+          above passes through them in coloured bars across the floor.
+        gm_notes: The hub. The heat gets worse toward the Focusing Chamber.
+        hooks:
+          - {text: "Work out how the lenses relay the light", skill: Engineering, action: discover}
+        aspects: ["Bars of Coloured Light"]
+        discover: {difficulty: 1, skills: [Notice], action: discover}
+        exits: [shaft, records, focus, quarters]
+      - id: records
+        name: The Record Room
+        teaser: Shelves of logs
+        shape: "84,184 316,184 316,336 84,336"
+        read_aloud: >
+          Shelves of D'ni survey logs, bound in leather gone hard as wood. Some recent notebooks lie on top, the
+          Restoration's blue covers bright against the brown.
+        gm_notes: >
+          The D'ni logs record the array's yield rising and the grasslands "receding" year by year, and a final entry
+          ordering the array shut "until the land recovers." It never recovered: no one came back.
+        hooks:
+          - {text: "Read the D'ni survey logs", skill: Research, action: discover}
+        aspects: ["The Land Will Recover"]
+        secrets: ["The D'ni themselves ordered the array shut to let the land recover."]
+        discover: {difficulty: 2, skills: [Research], action: discover}
+        exits: [gallery]
+      - id: focus
+        name: The Focusing Chamber
+        teaser: Blinding light
+        shape: "676,249 665,275 632,297 586,308 534,308 488,297 455,275 444,249 455,223 488,201 534,190 586,190 632,201 665,223"
+        read_aloud: >
+          A round chamber under the centre of the dome, hot as an oven. A lens taller than a person hangs in a
+          brass cradle, pouring white light down a shaft into the earth. A woman in a scorched survey coat is
+          adjusting it, very carefully, with her back to you.
+        gm_notes: Vance. See chapter 3.
+        hooks:
+          - {text: "Show Vance what the array did", skill: Empathy, action: advantage}
+          - {text: "Shut the lens down", skill: Engineering, action: overcome}
+        aspects: ["The Eye Burns What It Sees", "Glass Enough to Rebuild a City"]
+        discover: {difficulty: 3, skills: [Engineering, Notice], action: discover}
+        exits: [gallery, link]
+      - id: quarters
+        name: The Surveyors' Quarters
+        teaser: Cots and canvas
+        shape: "684,404 896,404 896,551 684,551"
+        read_aloud: >
+          Camp cots in a stone alcove. On one, a woman lies very still under a wet cloth, mumbling numbers.
+        gm_notes: Imogen. Treat her heatstroke (Medicine vs Fair +2) to get the team's notes and a lucid account.
+        hooks:
+          - {text: "Treat Imogen's heatstroke", skill: Medicine, action: overcome}
+        aspects: ["Too Hot to Think"]
+        discover: {difficulty: 2, skills: [Notice], action: discover}
+        exits: [gallery]
+      - id: link
+        name: The Linking Room
+        teaser: A small sealed room
+        shape: "928,224 920,244 899,259 867,268 833,268 801,259 780,244 772,224 780,204 801,189 833,180 867,180 899,189 920,204"
+        read_aloud: >
+          A small round room behind the lens cradle, cool and quiet. On a pedestal lies the survey team's return
+          Book, and beside it an older D'ni Book whose panel shows only dark.
+        gm_notes: The way home. The old D'ni Book links to the city's long-closed glassworks; a hook for later.
+        aspects: ["A Way Home"]
+        discover: {difficulty: 2, skills: [Surveying], action: discover}
+        exits: [focus]
+
+handouts: []
+
+chapters:
+  - title: "Chapter 1: The Glass Road"
+    summary: Cross the dunes, find the Wind-Readers and Teo, and see what Iskaran used to be.
+    scenes:
+      - id: arrival
+        title: The Obelisk
+        map: dunes
+        reveal: [obelisk]
+        read_aloud: >
+          The Restoration's message was short: three surveyors, two months, no word. Their Book's panel shows white
+          sky over white sand. When you link, the heat arrives before the ground does.
+        goal: Find the survey team's trail.
+        gm_notes: Teo's note in the tin points west, to the Wind-Readers. Introduce the heat as a constant pressure.
+        aspects: ["Heat Like a Hammer"]
+        compel_ideas:
+          - "An explorer who hates being unprepared realises how little water they brought."
+        if_stuck:
+          - "A line of camels crosses the horizon, heading west."
+        ends_when: The explorers head for the camp.
+      - id: camp
+        title: The Wind-Readers
+        map: dunes
+        reveal: [caravan]
+        read_aloud: >
+          The camp falls silent as you arrive. Then an old woman stands, holds out a bowl of water, and waits.
+        goal: Win the Wind-Readers' trust and hear Teo's story.
+        gm_notes: >
+          Hospitality first (drink the water). Teo explains: Vance restarted the Eye; an oasis died; he ran. Sahu
+          offers to guide them to the Mirage Oasis and the edge of the Mirror Plain.
+        aspects: ["Hospitality Is the Law of the Sand", "I Ran and Left Them There"]
+        npcs: [Teo Marsh, Elder Sahu]
+        compel_ideas:
+          - "A blunt explorer asks a forbidden question about the Eye, and the camp goes cold."
+        if_stuck:
+          - "Sahu sings the song of the green time and asks if they would like to see it."
+        ends_when: The explorers set out for the Eye with a guide.
+      - id: mirage
+        title: What the Glass Remembers
+        map: dunes
+        reveal: [oasis]
+        read_aloud: >
+          At the Mirage Oasis, Sahu tells you to wait for the wind to drop. When it does, the world turns green.
+        goal: Witness Iskaran's past and reach the buried dome.
+        gm_notes: >
+          The mirage scene, then the crossing (via the Glass Fields, or the dangerous Mirror Plain). Run a deduction
+          when they've seen the glass fields and the mirage: "What made the desert?"
+        aspects: ["The Glass Remembers", "Beams That Burn"]
+        npcs: [Elder Sahu]
+        if_stuck:
+          - "A beam from the Mirror Plain sweeps across the dunes and leaves a line of fresh glass."
+        ends_when: The explorers stand at the Buried Dome.
+
+  - title: "Chapter 2: The Buried Observatory"
+    summary: Find Imogen and the records, and learn the array's history.
+    scenes:
+      - id: below
+        title: Into the Eye
+        map: observatory
+        reveal: [shaft, gallery]
+        read_aloud: >
+          The cool of the stair is a mercy for the first hundred steps. Then the air begins to warm again, from below.
+        goal: Find the missing surveyors and the records.
+        gm_notes: >
+          Imogen in the quarters, the D'ni logs in the Record Room. The logs show the D'ni shut the array themselves
+          "until the land recovers". The heat rises the closer they get to the Focusing Chamber.
+        aspects: ["Cool at Last", "Bars of Coloured Light"]
+        npcs: [Imogen Hale]
+        if_stuck:
+          - "Imogen, feverish, keeps repeating a number: the array's yield. Vance's notes are beside her."
+        ends_when: The explorers know the history and that Vance is in the Focusing Chamber.
+
+  - title: "Chapter 3: The Eye"
+    summary: Confront Vance and decide what to do with the lens.
+    scenes:
+      - id: lens
+        title: The Focusing Chamber
+        map: observatory
+        reveal: [focus]
+        read_aloud: >
+          White light, and heat that makes your eyes water. Vance doesn't turn round. "You've come to stop me.
+          Look at the numbers first."
+        goal: Decide the fate of the array.
+        gm_notes: >
+          A social conflict with Vance (Will 3, Research 4); evidence from the mirage, the dead oasis, the D'ni logs and
+          the Wind-Readers each grant an invoke. Physical options: shatter the lens (Athletics or Craft, Good +3 against
+          the heat), or detune it to a safe level (Engineering, Superb +5, teamwork helps). Award a significant
+          milestone.
+        aspects: ["The Eye Burns What It Sees", "The Numbers Don't Lie"]
+        npcs: [Dr. Oriel Vance]
+        compel_ideas:
+          - "An explorer from the poorer districts of the cavern feels the pull of Vance's numbers."
+        ends_when: The lens is shattered, detuned, or left burning, and everyone heads home.
