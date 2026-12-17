@@ -180,6 +180,15 @@ chapters:
     scenes:
       - id: arrival
         title: The Landing Stage
+        unlock:
+          map: >
+            The landing stage has a station plan bolted to the rail under glass, scratched and rain-streaked but
+            readable.
+          roller: >
+            A tin of four iron dice is chained to the landing rail, plus, minus and blank on their faces. The crew
+            used them to decide who walked the catwalk first.
+          rules: >
+            Under the plan, a stencilled notice: "STATION PROCEDURE. Read before crossing."
         map: reach
         reveal: [landing, catwalk]
         read_aloud: >
@@ -195,6 +204,19 @@ chapters:
         ends_when: The explorers find Pim.
       - id: briefing
         title: What Pim Knows
+        unlock:
+          suggest: >
+            Pim hands you a grease pencil. "Write down every idea. In a storm you'll forget the good ones."
+          compels: >
+            Fear, pride, stubbornness: the storm brings them all out, and you're rewarded when it does.
+          deductions: >
+            Pim has a theory and half the facts. Working out what's really wrong with the station is a job for all of
+            you.
+          handouts: >
+            Pim tears the crew's log pages out of the radio book and gives them to you. "Keep these dry."
+          dni: >
+            The capacitor gauges read in D'ni numerals. Pim's crib sheet of numbers and cavern dates is taped to the
+            radio.
         map: reach
         reveal: [quarters]
         read_aloud: >

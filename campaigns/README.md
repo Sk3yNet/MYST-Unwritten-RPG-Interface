@@ -79,7 +79,19 @@ chapters:
         compel_ideas: ["..."]
         if_stuck: ["..."]
         ends_when: ...
+        unlock:                               # explorers' tools found in this scene, with an in-story introduction
+          map: Ilse's message came with a damp survey sheet of the Archive...
 ```
+
+### Explorers' tools
+
+On a table set to **Found as you play** (the default for new tables), players start with only their character sheet.
+Each scene's `unlock:` gives them tools, and each tool's text is read to them in a card that introduces it. The
+tools are `map`, `roller` (the drama dice), `suggest` (field notes), `handouts` (keepsakes), `compels`, `deductions`,
+`dni` (D'ni lore) and `rules`. Name every tool somewhere in your adventure, so a table can start with it; tools the
+table already has are skipped. Using a tool also finds it: calling for a roll, offering a compel, showing a handout
+or framing a deduction introduces that tool with your adventure's text. The bundled adventures' introductions are
+kept in `campaigns/tools/unlocks.py`, which writes them into each `campaign.yaml`.
 
 ## Map SVGs
 

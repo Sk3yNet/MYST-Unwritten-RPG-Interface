@@ -281,6 +281,15 @@ chapters:
     scenes:
       - id: arrival
         title: The Flooded Landing
+        unlock:
+          map: >
+            Ilse Varga's message came with a damp survey sheet of the Archive, most of its rooms still blank. As you
+            explore, you'll fill it in.
+          roller: >
+            By the landing hangs a Restoration pouch of four carved stones, each marked plus, minus or blank.
+            Surveyors throw them when luck decides: one set for each of you.
+          rules: >
+            Pinned inside the landing door is a crew card, "How We Do Things Down Here", worn soft from being read.
         map: archive
         reveal: [landing]
         read_aloud: >
@@ -301,6 +310,12 @@ chapters:
         ends_when: The explorers are inside and know Ilse headed for the curator's study.
       - id: drain
         title: Draining the Archive
+        unlock:
+          suggest: >
+            You start keeping field notes, as every Restoration surveyor does: what's here, and what you could try.
+          compels: >
+            The Archive seems to know you: your curiosity, your caution, your pride. Sometimes it turns them against
+            you, and pays you for it.
         map: archive
         read_aloud: >
           Deeper in, the hall is a maze of half-sunk tables and floating paper. Somewhere to the west, machinery hums.
@@ -319,6 +334,12 @@ chapters:
         ends_when: The explorers stand before the vault knowing (or guessing) the hahr 6177.
       - id: vault
         title: The Vault's Question
+        unlock:
+          deductions: >
+            The Vault asks its question in carved D'ni. No single clue answers it, so you'll have to reason it out
+            together.
+          handouts: >
+            You start a waxed folder for the pages and rubbings you find, so the water takes nothing else.
         map: archive
         reveal: [vault]
         read_aloud: >
@@ -339,6 +360,10 @@ chapters:
     scenes:
       - id: shore
         title: The Glass Shore
+        unlock:
+          dni: >
+            Ilse's journal has a D'ni counting table copied into its back cover, and a note on the cavern's time. You
+            copy both into yours.
         map: seleshva
         reveal: [pier]
         read_aloud: >

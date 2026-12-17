@@ -256,6 +256,16 @@ chapters:
     scenes:
       - id: house
         title: The Sealed House
+        unlock:
+          map: >
+            Archivist Ardo has started a plan of the house on the back of an envelope. He gives it to you to finish.
+          roller: >
+            On Kerath's shelf, a box of four ivory dice, plus, minus and blank. A Writer's tool for deciding small
+            things.
+          rules: >
+            A Guild primer stands by the door, "Conduct in the House of a Writer". Ardo has underlined most of it.
+          dni: >
+            Kerath dated everything. Ardo lends you his conversion tables for D'ni numbers and the cavern calendar.
         map: study
         reveal: [door, study]
         read_aloud: >
@@ -270,6 +280,13 @@ chapters:
         ends_when: The explorers reach the Descriptive Book.
       - id: ink
         title: The Fading Ink
+        unlock:
+          suggest: >
+            Kerath's notes to himself are everywhere. You start keeping your own.
+          handouts: >
+            You start a folder for the drafts and pages you find, before any more of them fade.
+          deductions: >
+            The drafts contradict each other. Working out what Kerath meant is a job for all of you.
         map: study
         reveal: [cellar, library, desk]
         read_aloud: >
@@ -286,6 +303,10 @@ chapters:
     scenes:
       - id: village
         title: Why Are You in Colour?
+        unlock:
+          compels: >
+            In an Age made of words, who you are matters more than usual. Your nature can work against you here, and
+            it's rewarded when it does.
         map: draft
         reveal: [stair, village]
         read_aloud: >

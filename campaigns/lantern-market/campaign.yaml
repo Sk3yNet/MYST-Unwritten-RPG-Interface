@@ -187,6 +187,15 @@ chapters:
     scenes:
       - id: arrival
         title: The Warden's Request
+        unlock:
+          map: >
+            Warden Rask unrolls a map of the lower city for you, every stall marked in red wax. "It changes every
+            Lantern Night. Mark what you find."
+          roller: >
+            A dice-seller presses four lantern-glass dice into your palm, plus, minus and blank on their faces. "For
+            luck. You'll need it tonight."
+          rules: >
+            The Warden's office gives every deputised helper a card of conduct. Yours is still warm from the press.
         map: market
         reveal: [steps, row]
         read_aloud: >
@@ -205,6 +214,11 @@ chapters:
         ends_when: The explorers have a first lead.
       - id: suspects
         title: Three Suspects
+        unlock:
+          suggest: >
+            Three suspects and a market full of rumours. You start writing down leads before you forget them.
+          deductions: >
+            Everyone is lying a little. Putting their stories together is a job for all of you at once.
         map: market
         reveal: [guild]
         read_aloud: >
@@ -225,6 +239,10 @@ chapters:
         ends_when: The explorers know Quill's Book is fake and suspect Eshra.
       - id: quill
         title: Chase Along the Row
+        unlock:
+          compels: >
+            A chase through the crowd brings out the worst in everyone. Your own nature can trip you up, and it pays
+            you when it does.
         map: market
         read_aloud: >
           Quill sees your faces and understands. He smiles, bows, and runs.
@@ -241,6 +259,12 @@ chapters:
     scenes:
       - id: tea
         title: Tea at the Copper Kettle
+        unlock:
+          handouts: >
+            Eshra slides a bundle of receipts and sketches across the table. "Keep these. You'll want to look at them
+            again."
+          dni: >
+            The tea-house's ledger is kept in D'ni numerals and cavern dates. Hollis shows you how to read them.
         map: market
         reveal: [teahouse]
         read_aloud: >

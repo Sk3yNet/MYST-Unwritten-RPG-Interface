@@ -33,9 +33,12 @@ def get(c, url, who):
     return c.get(url, headers=h(who, hx=False))
 
 
-def setup_table(c):
+def setup_table(c, tools="all"):
+    """A table with one explorer. Most tests want every tool; pass tools="story" to find them in play."""
     r = post(c, "/campaigns", GM, {"name": "The Flooded Archive"})
     cid = int(r.headers["HX-Redirect"].rsplit("/", 1)[1])
+    if tools == "all":
+        post(c, f"/c/{cid}/tools/mode", GM, {"mode": "all"})
     page = get(c, f"/c/{cid}/gm", GM).text
     token = re.search(r"/join/([\w-]+)", page).group(1)
     assert post(c, f"/join/{token}", P1).headers["HX-Redirect"] == f"/c/{cid}/lobby"

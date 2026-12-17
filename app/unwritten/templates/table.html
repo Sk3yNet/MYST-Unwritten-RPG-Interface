@@ -10,10 +10,10 @@
     </section>
   </div>
   <div class="stack">
-    <section class="page" id="roller" data-keep-focus hx-get="/c/{{ ctx.cid }}/frag/roller" hx-trigger="sse:party, party from:body, sse:scene, scene from:body, refresh" hx-vals='js:{character_id: (document.querySelector("#roller select[name=character_id]") || {}).value || ""}' hx-swap="innerHTML">
+    {% if ctx.tool("roller") %}<section class="page" id="roller" data-keep-focus hx-get="/c/{{ ctx.cid }}/frag/roller" hx-trigger="sse:party, party from:body, sse:scene, scene from:body, refresh" hx-vals='js:{character_id: (document.querySelector("#roller select[name=character_id]") || {}).value || ""}' hx-swap="innerHTML">
       {% include "partials/roller.html" %}
-    </section>
-    <section class="page stack">
+    </section>{% endif %}
+    {% if ctx.tool("compels") %}<section class="page stack">
       <h3 class="sc">Compel an aspect</h3>
       <form class="stack" hx-post="/c/{{ ctx.cid }}/compel" hx-on::after-request="if(event.detail.successful) this.reset()">
         <div class="row">
@@ -26,7 +26,7 @@
         <input name="text" placeholder="The complication (e.g. the bet turns out riskier than expected)">
         <div><button class="btn plain">Offer the compel</button> <span class="small muted">Accept: +1 drama point. Buy off: −1.</span></div>
       </form>
-    </section>
+    </section>{% endif %}
     <section class="page">
       <form class="row" hx-post="/c/{{ ctx.cid }}/note" hx-on::after-request="if(event.detail.successful) this.reset()">
         <input name="text" placeholder="Write in the journal…" style="flex:1" maxlength="1000">

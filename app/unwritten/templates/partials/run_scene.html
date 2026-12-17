@@ -7,6 +7,8 @@
   {% if s.goal %}<p><strong>Goal:</strong> {{ s.goal }}</p>{% endif %}
   {% if s.read_aloud %}<h4 class="small muted label">Read aloud</h4><blockquote class="read-aloud">{{ s.read_aloud }}</blockquote>{% endif %}
   {% if s.gm_notes %}<h4 class="small muted label">GM notes</h4><div class="gm-notes">{{ s.gm_notes | md }}</div>{% endif %}
+  {% if s.unlock and state.tools_mode == "story" %}<h4 class="small muted label">Tools found here</h4>
+    <ul class="small">{% for k, intro in s.unlock.items() %}<li><strong>{{ tools[k].name }}</strong>{% if k in state.tools %} <span class="tag">found</span>{% endif %}{% if intro %}: <em>{{ intro }}</em>{% endif %}</li>{% endfor %}</ul>{% endif %}
   {% if s.aspects %}<h4 class="small muted label">Scene aspects</h4><div class="row">{% for a in s.aspects %}<span class="aspect small">{{ a }}</span>{% endfor %}</div>{% endif %}
   {% if npcs %}<h4 class="small muted label">People here</h4>
     {% for n in npcs %}<details class="small"><summary><strong>{{ n.data.name }}</strong> — <em>{{ n.data.high_concept }}</em></summary>

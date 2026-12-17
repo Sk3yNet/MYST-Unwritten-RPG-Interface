@@ -52,6 +52,9 @@
     <section class="page" id="run-requests" data-keep-focus hx-get="/c/{{ ctx.cid }}/run/frag/requests" hx-trigger="sse:requests, requests from:body, sse:log" hx-swap="innerHTML">
       {% include "partials/run_requests.html" %}
     </section>
+    <section class="page" id="run-tools" hx-get="/c/{{ ctx.cid }}/run/frag/tools" hx-trigger="sse:tools, tools from:body" hx-swap="innerHTML" data-keep-focus>
+      {% include "partials/run_tools.html" %}
+    </section>
     <section class="page" id="run-handouts" data-keep-focus hx-get="/c/{{ ctx.cid }}/run/frag/handouts" hx-trigger="sse:handouts, handouts from:body, sse:handout" hx-swap="innerHTML">
       {% include "partials/run_handouts.html" %}
     </section>

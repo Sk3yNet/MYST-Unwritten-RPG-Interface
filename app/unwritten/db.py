@@ -43,7 +43,9 @@ EMPTY_SCENE = {"name": "", "aspects": [], "boosts": [], "notes": "", "next_id": 
 # Adventure play state: loaded module, current scene, fog of war, inspect requests, pushed handouts.
 EMPTY_STATE = {"module": None, "scene_id": None, "map_id": None, "revealed": {}, "here": {}, "requests": [],
                "next_req": 1, "handout": None, "handout_seq": 0, "shown": {}, "uploads": [],
-               "ready": [], "launch": None, "launch_seq": 0}
+               "ready": [], "launch": None, "launch_seq": 0,
+               # Explorers' tools (see tools.py). Tables made before 0.6 keep every tool; new ones find them in play.
+               "tools_mode": "all", "tools": [], "intros": [], "intro_seq": 0, "intro_seen": {}}
 
 
 class DB:
@@ -102,8 +104,9 @@ class DB:
 
     # campaigns --------------------------------------------------------------------------------
     async def create_campaign(self, name: str, gm_email: str) -> int:
-        cid = await self._run("INSERT INTO campaigns (name, gm_email, invite, scene, created) VALUES (?,?,?,?,?)",
-                              name, gm_email, secrets.token_urlsafe(12), json.dumps(EMPTY_SCENE), time.time())
+        cid = await self._run("INSERT INTO campaigns (name, gm_email, invite, scene, created, state) "
+                              "VALUES (?,?,?,?,?,?)", name, gm_email, secrets.token_urlsafe(12),
+                              json.dumps(EMPTY_SCENE), time.time(), json.dumps({"tools_mode": "story"}))
         await self.add_member(cid, gm_email, "gm")
         return cid
 

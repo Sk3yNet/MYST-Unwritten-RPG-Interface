@@ -13,7 +13,7 @@ from pathlib import Path
 from fastapi import APIRouter, Request
 from fastapi.responses import FileResponse, HTMLResponse, Response
 
-from . import modules, rules, suggest
+from . import modules, rules, suggest, tools
 from .main import (HTTPError, _int, _party, _roll_character, _txt, camp_ctx, changed, form, page, redirect)
 
 router = APIRouter()
@@ -170,10 +170,13 @@ async def start_scene(request: Request, cid: int):
         scene["aspects"].append({"id": scene.get("next_id", 1), "text": text, "free": 0, "on": "", "tag": "",
                                  "by": "GM"})
         scene["next_id"] = scene.get("next_id", 1) + 1
+    found = [k for k, intro in s["unlock"].items() if tools.unlock(state, k, str(intro or ""))]
     await ctx.db.save_state(cid, state)
     await ctx.db.save_scene(cid, scene)
     await ctx.db.add_log(cid, ctx.email, "note", {"system": True, "text": f"Scene: {s['title']}. {s['read_aloud']}".strip()})
-    return changed(ctx, "state", "scene", "map", "log")
+    for k in found:
+        await ctx.db.add_log(cid, ctx.email, "note", {"system": True, "text": f"Found: {tools.TOOLS[k]['name']}."})
+    return changed(ctx, "state", "scene", "map", "log", *(["tools"] if found else []))
 
 
 # =============================================================================================
@@ -212,6 +215,7 @@ async def map_op(request: Request, cid: int, op: str):
                 raise HTTPError(400, "Reveal the area first.")
             state["here"][map_id] = area_id
     elif op == "request":
+        ctx.require_tool("map")
         ch = await _roll_character(ctx, f.get("character_id"))
         if not ch or ch["kind"] != "pc":
             raise HTTPError(400, "Pick your explorer.")
@@ -239,6 +243,8 @@ async def map_op(request: Request, cid: int, op: str):
             req["char_id"] = tgt
         state["requests"].append(req)
         topics.append("requests")
+        if tools.first_use(ctx, "roller"):
+            topics.append("tools")
     else:
         raise HTTPError(404, "Unknown map action.")
     await ctx.db.save_state(cid, state)
@@ -281,6 +287,8 @@ async def resolve_request(request: Request, cid: int, rid: int):
         _close_requests(state, req["map"], req["area"], "done")
     elif op == "roll":
         _set_roll(req, f, mod.area(req["map"], req["area"]))
+        if tools.first_use(ctx, "roller"):
+            topics.append("tools")
     elif op in ("deny", "dismiss"):
         req["status"] = "denied" if op == "deny" else "dismissed"
     else:
@@ -338,6 +346,7 @@ async def handout_op(request: Request, cid: int, op: str):
         seen = state["shown"].setdefault(h["key"], [])
         if to not in seen:
             seen.append(to)
+        first = tools.first_use(ctx, "handouts")
     elif op == "clear":
         state["handout"] = None
     elif op == "upload":
@@ -367,7 +376,7 @@ async def handout_op(request: Request, cid: int, op: str):
     else:
         raise HTTPError(404, "Unknown handout action.")
     await ctx.db.save_state(cid, state)
-    return changed(ctx, "handout", "handouts")
+    return changed(ctx, "handout", "handouts", *(["tools"] if op == "push" and first else []))
 
 
 @router.get("/c/{cid}/media/{key}")
@@ -398,11 +407,60 @@ async def current_handout(request: Request, cid: int):
 @router.get("/c/{cid}/handouts", response_class=HTMLResponse)
 async def gallery(request: Request, cid: int):
     ctx = await camp_ctx(request, cid)
+    if not ctx.tool("handouts"):
+        from .main import locked_page
+        return locked_page(request, ctx, "handouts", "me")
     items = [h for h in _all_handouts(ctx) if _may_see(ctx, h["key"]) and
              (ctx.is_gm or h["key"] in ctx.camp["state"]["shown"])]
     for h in items:
         h["inline"] = _inline_svg(h)
     return page(request, "gallery.html", ctx, tab="me", items=items)
+
+
+# =============================================================================================
+# explorers' tools: found in play, introduced in the story
+# =============================================================================================
+@router.get("/c/{cid}/tools/intro", response_class=HTMLResponse)
+async def tool_intro(request: Request, cid: int):
+    ctx = await camp_ctx(request, cid)
+    if ctx.is_gm:
+        return HTMLResponse("")
+    found = tools.pending_intros(ctx.camp["state"], ctx.email)
+    if not found:
+        return HTMLResponse("")
+    return page(request, "partials/tool_intro.html", ctx, found=found)
+
+
+@router.post("/c/{cid}/tools/seen")
+async def tool_seen(request: Request, cid: int):
+    ctx = await camp_ctx(request, cid)
+    state = ctx.camp["state"]
+    tools.mark_seen(state, ctx.email)
+    await ctx.db.save_state(cid, state)
+    # Reload, so the screen grows the panels and tabs that were just found.
+    return Response(status_code=200, headers={"HX-Refresh": "true"})
+
+
+@router.post("/c/{cid}/tools/{op}")
+async def tool_op(request: Request, cid: int, op: str):
+    ctx = await camp_ctx(request, cid)
+    ctx.require_gm()
+    f = await form(request)
+    state = ctx.camp["state"]
+    key = _txt(f.get("tool"), 20)
+    if op == "mode":
+        state["tools_mode"] = "story" if f.get("mode") == "story" else "all"
+    elif op in ("unlock", "lock") and key in tools.TOOLS:
+        if op == "unlock":
+            intro = _txt(f.get("intro"), 600) or tools.flavour(_mod(ctx), key)
+            if tools.unlock(state, key, intro):
+                await ctx.db.add_log(cid, ctx.email, "note", {"system": True, "text": f"Found: {tools.TOOLS[key]['name']}."})
+        else:
+            tools.lock(state, key)
+    else:
+        raise HTTPError(404, "Unknown tool action.")
+    await ctx.db.save_state(cid, state)
+    return changed(ctx, "tools", "log")
 
 
 # =============================================================================================
@@ -448,6 +506,8 @@ async def me_frag(request: Request, cid: int, name: str):
     data = await _me_context(ctx, _int(request.query_params.get("ch"), 0, 0, 10**9))
     if name not in ("char", "suggest", "map", "scene"):
         raise HTTPError(404, "No such fragment.")
+    if name in ("suggest", "map") and not ctx.tool(name):
+        return HTMLResponse("")
     if name == "map":
         data["svg"] = _player_svg(ctx, data["mod"], data["map_id"])
     return page(request, f"partials/me_{name}.html", ctx, **data)
@@ -505,7 +565,8 @@ async def _run_context(ctx) -> dict:
         npcs = [c for c in party["npcs"] if c["data"]["name"] in names]
     return {"mod": mod, "state": state, "party": party, "mscene": scene, "npcs": npcs,
             "compels": suggest.compel_ideas(party["pcs"]), "tips": suggest.GM_TIPS,
-            "handouts": _all_handouts(ctx), "effects": EFFECTS, "available": modules.available()}
+            "handouts": _all_handouts(ctx), "effects": EFFECTS, "available": modules.available(),
+            "tools": tools.TOOLS, "tool_scenes": tools.where_unlocked(mod)}
 
 
 @router.get("/c/{cid}/run", response_class=HTMLResponse)
@@ -541,7 +602,7 @@ def _gm_svg(ctx, mod, map_id) -> str:
 async def run_frag(request: Request, cid: int, name: str):
     ctx = await camp_ctx(request, cid)
     ctx.require_gm()
-    if name not in ("scene", "map", "requests", "handouts", "compels"):
+    if name not in ("scene", "map", "requests", "handouts", "compels", "tools"):
         raise HTTPError(404, "No such fragment.")
     data = await _run_context(ctx)
     data["map_id"] = _gm_map_id(request, data["mod"], ctx.camp["state"])

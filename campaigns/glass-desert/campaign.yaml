@@ -248,6 +248,19 @@ chapters:
     scenes:
       - id: arrival
         title: The Obelisk
+        unlock:
+          map: >
+            The survey team left a copy of their map pinned under a stone at the obelisk's foot, the dunes inked in
+            ochre.
+          roller: >
+            Four dice of fused desert glass lie in the sand by the obelisk, plus, minus and blank. Someone dropped
+            them here on purpose.
+          rules: >
+            Teo Marsh's field manual is wedged in the obelisk's base, its pages full of the team's rules for working
+            in the deep desert.
+          dni: >
+            The obelisk is carved with D'ni numerals and a cavern date. Teo's manual has a table for both in its back
+            pages.
         map: dunes
         reveal: [obelisk]
         read_aloud: >
@@ -263,6 +276,12 @@ chapters:
         ends_when: The explorers head for the camp.
       - id: camp
         title: The Wind-Readers
+        unlock:
+          suggest: >
+            Elder Sahu tells you that the wind-readers write down everything they notice. You start doing the same.
+          compels: >
+            The desert finds out who you are. What drives you can lead you astray out here, and the desert rewards you
+            when it does.
         map: dunes
         reveal: [caravan]
         read_aloud: >
@@ -280,6 +299,11 @@ chapters:
         ends_when: The explorers set out for the Eye with a guide.
       - id: mirage
         title: What the Glass Remembers
+        unlock:
+          deductions: >
+            The glass remembers, but it remembers in pieces. Only together can you work out what really happened here.
+          handouts: >
+            You start keeping the rubbings and sketches of what the mirages showed you, so you can look again.
         map: dunes
         reveal: [oasis]
         read_aloud: >

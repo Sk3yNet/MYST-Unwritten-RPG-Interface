@@ -46,6 +46,9 @@ def test_bundled_modules_are_valid(slug):
     npcs = {n["name"] for n in m.data.get("npcs", [])}
     for s in m.scenes.values():
         assert set(s["npcs"]) <= npcs, s["id"]
+    # Every adventure introduces every tool, so a table can start with any of them.
+    from unwritten import tools
+    assert set(tools.where_unlocked(m)) == set(tools.TOOLS), sorted(set(tools.TOOLS) - set(tools.where_unlocked(m)))
 
 
 def test_flooded_archive_shape():
@@ -271,3 +274,64 @@ def test_picture_map_is_fogged_on_the_server(tmp_path):
     assert modules.picture_version(mod, "m", {"a"}) != modules.picture_version(mod, "m", {"a", "b"})
     gm = modules.render_map(mod, "m", {"a"}, gm=True, image_url="/pic")
     assert "Secret Place" in gm
+
+
+def test_tools_are_found_in_play(client):
+    from unwritten import tools
+    cid, chid = setup_table(client, tools="story")
+    me = get(client, f"/c/{cid}/me", P1).text
+    assert 'id="me-map"' not in me and 'id="roller"' not in me and "still out there" in me
+    for path in ("deduction", "dni", "rules", "handouts"):
+        assert "hasn’t found this yet" in get(client, f"/c/{cid}/{path}", P1).text, path
+    assert f'href="/c/{cid}/dni"' not in me
+    assert post(client, f"/c/{cid}/roll", P1, {"character_id": chid, "skill": "Notice"}).status_code == 403
+    assert get(client, f"/c/{cid}/tools/intro", P1).text == ""
+    # The GM always has everything.
+    assert "Deduction" in get(client, f"/c/{cid}/deduction", GM).text
+
+    post(client, f"/c/{cid}/module", GM, {"slug": "flooded-archive"})
+    r = post(client, f"/c/{cid}/run/scene", GM, {"scene_id": "arrival"})
+    assert "tools" in r.headers["HX-Trigger"]
+    intro = get(client, f"/c/{cid}/tools/intro", P1).text
+    assert "damp survey sheet" in intro and "The Drama Dice" in intro and "The Rules" in intro
+    assert "Field Notes" not in intro
+    assert get(client, f"/c/{cid}/tools/intro", GM).text == ""
+    assert post(client, f"/c/{cid}/tools/seen", P1).headers["HX-Refresh"] == "true"
+    assert get(client, f"/c/{cid}/tools/intro", P1).text == ""
+    me = get(client, f"/c/{cid}/me", P1).text
+    assert 'id="me-map"' in me and 'id="roller"' in me and 'id="me-suggest"' not in me
+    assert get(client, f"/c/{cid}/rules", P1).status_code == 200 and "hasn’t found" not in get(client, f"/c/{cid}/rules", P1).text
+    assert post(client, f"/c/{cid}/roll", P1, {"character_id": chid, "skill": "Notice"}).status_code == 200
+    # Starting the scene again doesn't re-introduce what the table already has.
+    post(client, f"/c/{cid}/run/scene", GM, {"scene_id": "arrival"})
+    assert get(client, f"/c/{cid}/tools/intro", P1).text == ""
+
+    # Using a tool introduces it: a compel, a handout, a deduction.
+    post(client, f"/c/{cid}/compel", GM, {"character_id": chid, "aspect": "Curious", "text": "x"})
+    post(client, f"/c/{cid}/handout/push", GM, {"key": "m:journal"})
+    post(client, f"/c/{cid}/deduction/start", GM, {"question": "Where is Ilse?"})
+    intro = get(client, f"/c/{cid}/tools/intro", P1).text
+    assert "Compels" in intro and "Keepsakes" in intro and "Deductions" in intro
+    assert "turns them against you" in intro  # the adventure's own introduction, from a later scene
+
+    # The GM can unlock or lock by hand, or give the table everything.
+    post(client, f"/c/{cid}/tools/unlock", GM, {"tool": "dni"})
+    assert "counting table" in get(client, f"/c/{cid}/tools/intro", P1).text
+    post(client, f"/c/{cid}/tools/lock", GM, {"tool": "rules"})
+    assert "hasn’t found" in get(client, f"/c/{cid}/rules", P1).text
+    assert post(client, f"/c/{cid}/tools/lock", P1, {"tool": "map"}).status_code == 403
+    assert "Explorers’ tools" in get(client, f"/c/{cid}/run", GM).text
+    post(client, f"/c/{cid}/tools/mode", GM, {"mode": "all"})
+    assert "hasn’t found" not in get(client, f"/c/{cid}/rules", P1).text
+    assert tools.unlocked({"tools_mode": "all"}, "map") and not tools.unlocked({"tools_mode": "story"}, "map")
+
+
+def test_unlock_must_name_known_tools(tmp_path, monkeypatch):
+    import shutil
+    src = modules.campaigns_dir() / "stormreach"
+    dst = tmp_path / "stormreach"
+    shutil.copytree(src, dst)
+    y = dst / "campaign.yaml"
+    y.write_text(y.read_text().replace("          map: >", "          telescope: >", 1))
+    with pytest.raises(modules.ModuleError):
+        modules.load_module(dst)

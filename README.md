@@ -17,6 +17,7 @@ IM Fell English and EB Garamond are under the SIL Open Font License. The linking
 
 | For | Feature |
 | --- | --- |
+| Players | **Tools found in play**: on a new table, players start with just their sheet. Each adventure introduces the map, drama dice, field notes, keepsakes, compels, deductions, D’ni lore and rules at moments in its story, in a card players read on their own screen. The GM can unlock or lock any tool, or give the table everything from the start. |
 | Players | **My Explorer** screen: your character at a glance, the map with fog of war, the area you’re in, scene aspects, **suggested actions** (built from the area’s hooks, free invokes, unexplored edges, injuries, your best skills and drama points; “set up the roll” fills in the roller), the GM’s roll calls, and a full-screen overlay for anything the GM shows. |
 | GM | **GM Screen**: load an adventure, start scenes (sets the scene board, shows the map, reveals starting areas), read-aloud text, GM notes, NPC cards, compel ideas from your players’ own aspects, “if they’re stuck” hints. |
 | GM | **Fog of war**: click any area to reveal or hide it and to read its secrets. Players tap a fogged edge to ask to explore it; you reveal, **call for a roll** (a success reveals it automatically), or say not yet. |

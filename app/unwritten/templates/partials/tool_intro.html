@@ -1,0 +1,14 @@
+<div class="tool-intro-veil" role="dialog" aria-modal="true" aria-labelledby="tool-intro-title">
+  <article class="page tool-intro">
+    <p class="small label muted" id="tool-intro-title">{{ "Something new for your journal" if found|length == 1 else "New for your journal" }}</p>
+    {% for t in found %}
+    <section class="tool-found">
+      <h2 class="sc"><span class="tool-glyph" aria-hidden="true">{{ t.icon }}</span> {{ t.name }}</h2>
+      {% if t.text %}<blockquote class="read-aloud">{{ t.text }}</blockquote>{% endif %}
+      <p>{{ t.how }}</p>
+      <p class="small muted">Find it on {{ t.where }}.</p>
+    </section>
+    {% endfor %}
+    <div><button class="btn brass" hx-post="/c/{{ ctx.cid }}/tools/seen">Into the journal</button></div>
+  </article>
+</div>

@@ -18,7 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from markupsafe import Markup, escape
 
-from . import dni, rules
+from . import dni, rules, tools
 from .config import Settings
 from .db import DB
 from .hub import Hub
@@ -152,6 +152,14 @@ class Ctx:
     def can_edit(self, ch: dict) -> bool:
         return self.is_gm or ch["owner_email"] == self.email
 
+    def tool(self, key: str) -> bool:
+        """Has this table found `key` yet? The GM always has every tool."""
+        return self.is_gm or not self.camp or tools.unlocked(self.camp["state"], key)
+
+    def require_tool(self, key: str) -> None:
+        if not self.tool(key):
+            raise HTTPError(403, f"Your table hasn't found {tools.TOOLS[key]['name']} yet.")
+
     def can_see(self, ch: dict) -> bool:
         return self.is_gm or not (ch["kind"] == "npc" and ch["data"].get("hidden"))
 
@@ -195,6 +203,10 @@ def redirect(url: str) -> Response:
 
 def page(request: Request, name: str, ctx: Ctx | None = None, **kw) -> HTMLResponse:
     return templates.TemplateResponse(request, name, {"ctx": ctx, **kw})
+
+
+def locked_page(request: Request, ctx: Ctx, key: str, tab: str) -> HTMLResponse:
+    return page(request, "locked.html", ctx, tab=tab, tool=tools.TOOLS[key])
 
 
 def _txt(v, limit: int = 300) -> str:
@@ -355,6 +367,7 @@ async def _roll_character(ctx: Ctx, chid) -> dict | None:
 async def roll(request: Request, cid: int):
     ctx = await camp_ctx(request, cid)
     f = await form(request)
+    ctx.require_tool("roller")
     ch = await _roll_character(ctx, f.get("character_id"))
     action = f.get("action") if f.get("action") in rules.ACTIONS else "overcome"
     skill = _txt(f.get("skill"), 40)
@@ -470,6 +483,10 @@ async def propose_compel(request: Request, cid: int):
     aspect = _txt(f.get("aspect"), 120)
     if not aspect:
         raise HTTPError(400, "Which aspect is being compelled?")
+    ctx.require_tool("compels")
+    if ctx.is_gm and tools.first_use(ctx, "compels"):
+        await ctx.db.save_state(cid, ctx.camp["state"])
+        ctx.hub.publish(cid, "tools")
     await ctx.db.add_log(cid, ctx.email, "compel", {"character_id": ch["id"], "who": ch["data"]["name"],
                                                    "aspect": aspect, "text": _txt(f.get("text"), 300),
                                                    "status": "pending"})
@@ -785,6 +802,8 @@ async def sheet_op(request: Request, cid: int, chid: int):
 @app.get("/c/{cid}/deduction", response_class=HTMLResponse)
 async def deduction_page(request: Request, cid: int):
     ctx = await camp_ctx(request, cid)
+    if not ctx.tool("deductions"):
+        return locked_page(request, ctx, "deductions", "deduction")
     party = await _party(ctx)
     return page(request, "deduction.html", ctx, tab="deduction", ded=await ctx.db.open_deduction(cid),
                 past=await ctx.db.past_deductions(cid), mine=_my_chars(ctx, party))
@@ -793,6 +812,8 @@ async def deduction_page(request: Request, cid: int):
 @app.get("/c/{cid}/deduction/frag", response_class=HTMLResponse)
 async def deduction_frag(request: Request, cid: int):
     ctx = await camp_ctx(request, cid)
+    if not ctx.tool("deductions"):
+        return HTMLResponse("")
     party = await _party(ctx)
     return page(request, "partials/deduction_body.html", ctx, ded=await ctx.db.open_deduction(cid),
                 past=await ctx.db.past_deductions(cid), mine=_my_chars(ctx, party))
@@ -801,6 +822,7 @@ async def deduction_frag(request: Request, cid: int):
 @app.post("/c/{cid}/deduction/{op}")
 async def deduction_op(request: Request, cid: int, op: str):
     ctx = await camp_ctx(request, cid)
+    ctx.require_tool("deductions")
     f = await form(request)
     ded = await ctx.db.open_deduction(cid)
     topics = ["deduction"]
@@ -815,6 +837,9 @@ async def deduction_op(request: Request, cid: int, op: str):
                                             "opposition": rules.DEDUCTION_START_OPPOSITION, "progress": 0,
                                             "rolls": {}, "history": [], "facts": []})
         await ctx.db.add_log(cid, ctx.email, "note", {"text": f"Deduction framed: “{q}”", "system": True})
+        if tools.first_use(ctx, "deductions"):
+            await ctx.db.save_state(cid, ctx.camp["state"])
+            return changed(ctx, "deduction", "log", "tools")
         return changed(ctx, "deduction", "log")
     if not ded:
         raise HTTPError(400, "No deduction is under way.")
@@ -952,6 +977,8 @@ async def dni_page(request: Request):
 @app.get("/c/{cid}/dni", response_class=HTMLResponse)
 async def camp_dni(request: Request, cid: int):
     ctx = await camp_ctx(request, cid)
+    if not ctx.tool("dni"):
+        return locked_page(request, ctx, "dni", "dni")
     return page(request, "dni.html", ctx, tab="dni", timeline=await _timeline(ctx))
 
 
@@ -968,6 +995,8 @@ async def _timeline(ctx: Ctx) -> list[dict]:
 @app.get("/c/{cid}/timeline/frag", response_class=HTMLResponse)
 async def timeline_frag(request: Request, cid: int):
     ctx = await camp_ctx(request, cid)
+    if not ctx.tool("dni"):
+        return HTMLResponse("")
     return page(request, "partials/timeline.html", ctx, timeline=await _timeline(ctx))
 
 
@@ -1005,6 +1034,8 @@ async def rules_page(request: Request):
 @app.get("/c/{cid}/rules", response_class=HTMLResponse)
 async def camp_rules(request: Request, cid: int):
     ctx = await camp_ctx(request, cid)
+    if not ctx.tool("rules"):
+        return locked_page(request, ctx, "rules", "rules")
     return page(request, "rules.html", ctx, tab="rules")
 
 

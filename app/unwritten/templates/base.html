@@ -25,7 +25,7 @@
                                 ("party", "/c/%d/party" % c, "Sheets"),
                                 ("deduction", "/c/%d/deduction" % c, "Deduction"), ("dni", "/c/%d/dni" % c, "D’ni Lore"),
                                 ("rules", "/c/%d/rules" % c, "Rules")] %}
-      <a href="{{ href }}" class="{{ 'on' if tab == key }}">{{ label }}</a>
+      {% if ctx.tool({"deduction": "deductions"}.get(key, key)) %}<a href="{{ href }}" class="{{ 'on' if tab == key }}">{{ label }}</a>{% endif %}
     {% endfor %}
     {% if ctx.is_gm %}<a href="/c/{{ c }}/guide" class="{{ 'on' if tab == 'guide' }}">GM Guide</a><a href="/c/{{ c }}/gm" class="{{ 'on' if tab == 'gm' }}">Desk</a>{% endif %}
   </nav>
@@ -46,6 +46,7 @@
 {% block content %}{% endblock %}
 </main>
 {% if ctx and ctx.camp %}
+<div id="tool-intro" hx-get="/c/{{ ctx.camp.id }}/tools/intro" hx-trigger="load, sse:tools, tools from:body" hx-swap="innerHTML"></div>
 <div id="handout" hx-get="/c/{{ ctx.camp.id }}/handout/current" hx-trigger="load, sse:handout, handout from:body" hx-swap="innerHTML"></div>
 {% endif %}
 <div id="toasts" aria-live="polite"></div>

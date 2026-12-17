@@ -190,6 +190,16 @@ chapters:
     scenes:
       - id: arrival
         title: Windfalls
+        unlock:
+          map: >
+            Old Pell hands you a hand-inked plan of the orchard, the paths drawn in green and the gear-houses in
+            brass. "You'll want this. The rows move."
+          roller: >
+            Windfalls roll at your feet: four small brass gears, each stamped plus, minus or blank. The orchard's
+            children use them for games of chance. Pell says to keep them.
+          rules: >
+            The village keeps a little book of customs by the gate, "How Things Are Done in Tamsenne". Mira has
+            written "read this" on the cover.
         map: orchard
         reveal: [glade, village]
         read_aloud: >
@@ -209,6 +219,14 @@ chapters:
         ends_when: The explorers agree to help and know three places worth looking at.
       - id: investigate
         title: Three Clues
+        unlock:
+          suggest: >
+            Three clues and a stuck season: you start writing down every idea as it comes.
+          deductions: >
+            The clues point three ways at once. To find out who stopped the orrery and why, you'll have to reason it
+            out together.
+          handouts: >
+            Pell gives you a pressed-flower book to keep what you find in. "Everything here is evidence of something."
         map: orchard
         reveal: [gearhouse]
         read_aloud: >
@@ -232,6 +250,10 @@ chapters:
     scenes:
       - id: mira
         title: The Fallow Field
+        unlock:
+          compels: >
+            The fallow field asks hard things of everyone who stands in it. Your own nature can work against you, and
+            you're rewarded when it does.
         map: orchard
         reveal: [fallow]
         read_aloud: >
@@ -250,6 +272,10 @@ chapters:
         ends_when: The explorers have the pins, Mira's story, or both.
       - id: council
         title: The Press-House Council
+        unlock:
+          dni: >
+            The press-house keeps the orchard's records in D'ni: seasons counted in base twenty-five, dates in the
+            cavern's calendar. The clerk lends you her conversion tables.
         map: orchard
         read_aloud: >
           The music stops for the first time in ten days. Every Pressfolk family crowds into the press-house to hear

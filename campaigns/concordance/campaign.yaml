@@ -758,6 +758,15 @@ chapters:
     scenes:
       - id: waking
         title: Waking in the Sanctuary
+        unlock:
+          map: >
+            On the Sanctuary's chart table lies a blank atlas with your names on the flyleaf. Its pages fill in by
+            themselves as you walk.
+          roller: >
+            In a drawer of the chart table: four bone dice, carved plus, minus and blank, worn smooth by other hands.
+          rules: >
+            A primer for apprentices, "On the Conduct of Explorers", sits beside the atlas, every page annotated in
+            the margins.
         map: sanctuary
         reveal: [awakening]
         read_aloud: >
@@ -782,6 +791,14 @@ chapters:
     scenes:
       - id: ice-arrival
         title: Snow That Never Lands
+        unlock:
+          suggest: >
+            The cold makes you careful. You start writing down what you notice, and what it might mean.
+          handouts: >
+            The Sanctuary's satchel has a pocket for keepsakes, and the first of them is already in your hand.
+          dni: >
+            The observatory's star charts are numbered in D'ni, base twenty-five. A cribbed table of numerals and a
+            cavern calendar are tucked into the satchel.
         map: ice
         reveal: [arrival]
         read_aloud: >
@@ -799,6 +816,10 @@ chapters:
         ends_when: They read Ereva's journal in the Star Archive.
       - id: ice-dome
         title: The Key in the Ice
+        unlock:
+          deductions: >
+            The key in the ice won't explain itself. Sit together, lay out what you know, and reason your way to the
+            truth.
         map: ice
         read_aloud: Under the white dome, the great telescope sleeps in a cradle of ice, and something inside it glows.
         goal: Free the Ice Key without cracking the lens.
@@ -816,6 +837,10 @@ chapters:
     scenes:
       - id: fire-arrival
         title: Heat Like a Hand
+        unlock:
+          compels: >
+            The Forge's heat finds the weak seams in everyone. What drives you can get you into trouble, and trouble
+            has its rewards.
         map: fire
         reveal: [arrival]
         read_aloud: Heat hits you like a hand. Below, a river of light; above, gears grinding like a giant's teeth.

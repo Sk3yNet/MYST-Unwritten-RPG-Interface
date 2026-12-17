@@ -197,6 +197,15 @@ chapters:
     scenes:
       - id: arrival
         title: The Same Laugh, Twice
+        unlock:
+          map: >
+            Wenna Coyle has a map of the caves her father drew twenty years ago. Most of it is blank. "He never
+            finished it."
+          roller: >
+            In the entry pool's shallows lie four smooth crystal dice, plus, minus and blank. When you pick them up,
+            they hum.
+          rules: >
+            Clipped to Wenna's pack: an expedition card, "Conduct Underground", the corners soft with age.
         map: caves
         reveal: [pool, gallery]
         read_aloud: >
@@ -213,6 +222,16 @@ chapters:
         ends_when: The explorers realise the voices are recordings.
       - id: camp
         title: Left in a Hurry
+        unlock:
+          suggest: >
+            Senn's journal is full of notes to himself. You start keeping your own.
+          handouts: >
+            You start a folder for the drawings, journal pages and scraps you find in the camp.
+          deductions: >
+            The echoes come in the wrong order. Putting them right is a puzzle for all of you together.
+          dni: >
+            Senn kept the expedition's days in the cavern's calendar and counted in D'ni. His tables are pinned inside
+            the tent.
         map: caves
         reveal: [camp, shells]
         read_aloud: >
@@ -232,6 +251,10 @@ chapters:
     scenes:
       - id: lake
         title: The Floor Moves
+        unlock:
+          compels: >
+            The Listener hears everything, including who you really are. Your own nature may work against you here,
+            and you're rewarded when it does.
         map: caves
         reveal: [organ, lake]
         read_aloud: >

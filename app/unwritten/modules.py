@@ -17,6 +17,8 @@ from pathlib import Path
 import yaml
 from PIL import Image, ImageDraw, ImageFilter
 
+from .tools import TOOLS
+
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
@@ -121,7 +123,11 @@ def load_module(path: Path) -> Module:
         for s in ch.get("scenes", []):
             s = {"title": s.get("id"), "read_aloud": "", "gm_notes": "", "goal": "", "aspects": [], "npcs": [],
                  "handouts": [], "compel_ideas": [], "if_stuck": [], "ends_when": "", "map": None, "reveal": [],
+                 "unlock": {},
                  **s, "chapter": ch.get("title", "")}
+            s["unlock"] = s["unlock"] or {}
+            if not isinstance(s["unlock"], dict) or set(s["unlock"]) - set(TOOLS):
+                raise ModuleError(f"scene {s['id']}: unlock must map tools ({', '.join(TOOLS)}) to introductions")
             if s["map"] and s["map"] not in mod.maps:
                 raise ModuleError(f"scene {s['id']} uses unknown map {s['map']!r}")
             mod.scenes[s["id"]] = s

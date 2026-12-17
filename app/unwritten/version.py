@@ -1,6 +1,10 @@
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 CHANGES = [
+    ("0.6.0", "2026-12-17", "Explorers' tools are found in play. New tables start with just character sheets; each "
+                            "adventure introduces the map, drama dice, field notes, keepsakes, compels, deductions, "
+                            "D'ni lore and rules in its story. The GM can unlock or lock tools, or give everything "
+                            "at once. Tables made before this keep every tool."),
     ("0.5.0", "2026-12-10", "Six new adventures on the shelf: The Clockwork Orchard, The Lantern Market, The Glass "
                             "Desert, Stormreach, The Echoing Deep and The Unfinished Age, each with maps, a story "
                             "outline, NPCs and scenes, plus base images and prompts for painting their maps."),

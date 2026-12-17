@@ -1,0 +1,20 @@
+<header><h3 class="sc">Explorers’ tools</h3>
+  <form hx-post="/c/{{ ctx.cid }}/tools/mode" hx-trigger="change" class="small">
+    <select name="mode" aria-label="How players get their tools">
+      <option value="story" {{ "selected" if state.tools_mode == "story" }}>Found as you play</option>
+      <option value="all" {{ "selected" if state.tools_mode != "story" }}>All from the start</option>
+    </select></form></header>
+{% if state.tools_mode == "story" %}
+<p class="small muted">Scenes unlock tools with a short introduction; calling for a roll, offering a compel, showing a handout or framing a deduction unlocks that tool too.</p>
+<ul class="aspect-list small">
+  {% for key, t in tools.items() %}{% set on = key in state.tools %}
+  <li class="row"><span aria-hidden="true">{{ t.icon }}</span> <strong>{{ t.name }}</strong>
+    {% if on %}<span class="tag">found</span>{% elif tool_scenes.get(key) %}<span class="faint">in “{{ tool_scenes[key] }}”</span>{% endif %}
+    <span class="spacer"></span>
+    {% if on %}<button class="link small" hx-post="/c/{{ ctx.cid }}/tools/lock" hx-vals='{"tool": "{{ key }}"}'>lock</button>
+    {% else %}<button class="btn tiny plain" hx-post="/c/{{ ctx.cid }}/tools/unlock" hx-vals='{"tool": "{{ key }}"}' title="Unlock now, with this adventure’s introduction">Unlock</button>{% endif %}
+  </li>{% endfor %}
+</ul>
+{% else %}
+<p class="small muted">Players have every tool. Choose “Found as you play” to have the adventure introduce them one at a time.</p>
+{% endif %}

@@ -18,22 +18,23 @@
     {% include "partials/me_char.html" %}
   </section>
   <div class="stack">
-    <section class="page" id="me-map" hx-get="/c/{{ ctx.cid }}/me/frag/map?ch={{ ch.id }}" hx-trigger="load, sse:map, map from:body, sse:requests, requests from:body" hx-swap="innerHTML">
+    {% if ctx.tool("map") %}<section class="page" id="me-map" hx-get="/c/{{ ctx.cid }}/me/frag/map?ch={{ ch.id }}" hx-trigger="load, sse:map, map from:body, sse:requests, requests from:body" hx-swap="innerHTML">
       <p class="empty">Unrolling the map…</p>
     </section>
-    <section class="page" id="area-panel">{% if area %}{% set map_id = map_id %}{% include "partials/me_area.html" %}{% else %}<p class="empty small">Tap a discovered area on the map to read about it, or a <strong>?</strong> to ask to explore it.</p>{% endif %}</section>
+    <section class="page" id="area-panel">{% if area %}{% set map_id = map_id %}{% include "partials/me_area.html" %}{% else %}<p class="empty small">Tap a discovered area on the map to read about it, or a <strong>?</strong> to ask to explore it.</p>{% endif %}</section>{% endif %}
     <section class="page" id="me-scene" hx-get="/c/{{ ctx.cid }}/me/frag/scene?ch={{ ch.id }}" hx-trigger="sse:scene, scene from:body" hx-swap="innerHTML">
       {% include "partials/me_scene.html" %}
     </section>
   </div>
   <div class="stack">
-    <section class="page" id="me-suggest" data-keep-focus hx-get="/c/{{ ctx.cid }}/me/frag/suggest?ch={{ ch.id }}" hx-trigger="sse:requests, requests from:body, sse:scene, scene from:body, sse:map, map from:body, sse:party, party from:body, sse:log, refresh" hx-swap="innerHTML">
+    {% if ctx.tool("suggest") %}<section class="page" id="me-suggest" data-keep-focus hx-get="/c/{{ ctx.cid }}/me/frag/suggest?ch={{ ch.id }}" hx-trigger="sse:requests, requests from:body, sse:scene, scene from:body, sse:map, map from:body, sse:party, party from:body, sse:log, refresh" hx-swap="innerHTML">
       {% include "partials/me_suggest.html" %}
-    </section>
-    <section class="page" id="roller" data-keep-focus>
+    </section>{% endif %}
+    {% if ctx.tool("roller") %}<section class="page" id="roller" data-keep-focus>
       {% set roll_char = ch %}{% include "partials/roller.html" %}
-    </section>
-    <p class="small"><a href="/c/{{ ctx.cid }}/handouts">Handouts you’ve seen →</a> · <a href="/c/{{ ctx.cid }}">The Table &amp; journal →</a></p>
+    </section>{% endif %}
+    {% if not (ctx.tool("map") and ctx.tool("roller") and ctx.tool("suggest")) %}<section class="page small muted tools-ahead">Your journal has room for more. Some tools are still out there to be found on your travels.</section>{% endif %}
+    <p class="small">{% if ctx.tool("handouts") %}<a href="/c/{{ ctx.cid }}/handouts">Handouts you’ve seen →</a> · {% endif %}<a href="/c/{{ ctx.cid }}">The Table &amp; journal →</a></p>
   </div>
 </div>
 {% endif %}

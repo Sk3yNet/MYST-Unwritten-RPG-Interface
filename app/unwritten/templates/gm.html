@@ -14,6 +14,14 @@
   <h2 class="sc">Adventure</h2>
   <p class="small muted">Pick the adventure this table is playing. Run it from the <a href="/c/{{ ctx.cid }}/run">GM Screen</a>.</p>
   {% include "partials/module_picker.html" %}
+  {% set mode = ctx.camp.state.tools_mode %}
+  <form class="row small" hx-post="/c/{{ ctx.cid }}/tools/mode" hx-trigger="change">
+    <label class="field">Explorers’ tools
+      <select name="mode">
+        <option value="story" {{ "selected" if mode == "story" }}>Found as you play: the adventure introduces the map, dice and the rest one at a time</option>
+        <option value="all" {{ "selected" if mode != "story" }}>All from the start: for tables who know the app</option>
+      </select></label>
+  </form>
 </section>
 
 <section class="page stack" style="margin-top:1rem">

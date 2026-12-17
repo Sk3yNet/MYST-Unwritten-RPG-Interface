@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Not yet found{% endblock %}
+{% block mainclass %}narrow{% endblock %}
+{% block content %}
+<section class="page stack locked-tool">
+  <div class="tool-glyph" aria-hidden="true">{{ tool.icon }}</div>
+  <h2 class="sc">{{ tool.name }}</h2>
+  <p>Your table hasn’t found this yet. It turns up somewhere on your travels, and your GM will know when.</p>
+  <p><a class="btn plain" href="/c/{{ ctx.cid }}/me">Back to My Explorer</a></p>
+</section>
+{% endblock %}
